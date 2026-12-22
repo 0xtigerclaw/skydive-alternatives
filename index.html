@@ -8,6 +8,7 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="projects.js"></script>
+<script defer src="filters.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,11 +37,11 @@
 </div>
 <div class="quick"><strong>Run a local model</strong><a href="?list=setup&amp;platform=Windows&amp;local=Yes">Windows setup <span>→</span></a><a href="?local=Yes">All local options <span>→</span></a><a href="?list=setup&amp;platform=iOS">iPhone options <span>→</span></a></div>
 <div class="filters">
-<label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="Search projects, owners and models" placeholder="Search projects, owners, models…" id="query"><kbd>/</kbd></label>
+<label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="Search projects, owners and models" placeholder="Project, owner or model…" id="query"><kbd>/</kbd></label>
 <label><select id="platform" aria-label="Platform"><option value="">Platform</option><option>macOS</option><option>Windows</option><option>Linux</option><option>Android</option><option value="iOS">iPhone (iOS)</option></select><svg><use href="#down"/></svg></label>
 <label><select id="support" aria-label="Any model support"><option value="">Any model?</option><option value="Yes">Model · Yes</option><option value="Limited">Model · Limited</option><option value="No">Model · No</option><option value="Unknown">Model · Unknown</option><option value="N/A">Model · N/A</option></select><svg><use href="#down"/></svg></label>
 <label><select id="local" aria-label="Local inference"><option value="">Local inference</option><option value="Yes">Local supported</option><option value="No">Local · No</option><option value="Unknown">Local · Unknown</option><option value="N/A">Local · N/A</option></select><svg><use href="#down"/></svg></label>
-<label class="sort"><svg><use href="#sort"/></svg><select id="order" aria-label="Sort projects"><option value="stars">Most stars</option><option value="asc">Name A to Z</option><option value="desc">Name Z to A</option></select><svg><use href="#down"/></svg></label>
+<label class="sort"><svg><use href="#sort"/></svg><select id="order" aria-label="Sort projects"><option value="suggested">Suggested</option><option value="stars" selected>Most stars</option><option value="asc">Name A to Z</option><option value="desc">Name Z to A</option></select><svg><use href="#down"/></svg></label>
 </div>
 <section id="guided" hidden aria-label="Setup instructions">
 <div class="intro"><h2 id="guideHeading"></h2><p id="guideSummary"></p></div>
@@ -52,7 +53,7 @@
 <thead><tr><th>Project</th><th>Stars</th><th>Platforms</th><th><button class="explain">Any model? <svg><use href="#info"/></svg></button></th><th>Models &amp; providers</th><th>Local model</th><th aria-label="Details"></th></tr></thead>
 <tbody id="rows"></tbody></table>
 </div>
-<div id="empty" hidden><h2>No matching projects</h2><button id="reset">Reset filters</button></div>
+<div id="empty" hidden><h2>No matching projects</h2><button id="reset">Reset filters</button><button hidden id="broaden">Search all projects</button></div>
 <noscript>For the full directory without JavaScript, see the <a href="https://github.com/0xtigerclaw/skydive-alternatives#readme">GitHub table</a>.</noscript>
 <button id="more">Show more</button>
 </section>
@@ -60,6 +61,7 @@
 <footer class="wrap"><span>Based on <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">Awesome Skydive Alternatives ↗</a></span><button class="explain">How we label model support</button></footer>
 <dialog aria-labelledby="guideTitle"><form method="dialog"><button aria-label="Close" autofocus>×</button></form>
 <h2 id="guideTitle">How to read SkyIndex</h2>
+<p>Search project names, owners or models. Use a platform name or “local” to match the corresponding filter. In Setup guides the platform identifies the system covered by the instructions.</p>
 <p><strong>Any model?</strong> refers to the model that plans actions. Even a flexible agent may need vision, tool calling, a specific API or a separate realtime voice model.</p>
 <dl>
 <dt>Yes</dt><dd>The project documents broad model choice, a configurable backend or a compatible endpoint. Check the requirements in each row.</dd>

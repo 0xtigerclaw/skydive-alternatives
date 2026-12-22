@@ -522,7 +522,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [leduyphuc1702/sky-agent](https://github.com/leduyphuc1702/sky-agent#readme) | 0 | macOS | **Unknown** | Unknown | Unknown |
 | [loperdev/wingsuit](https://github.com/loperdev/wingsuit#readme) | 0 | macOS | **Yes** | Model choice advertised | Yes |
 | [metahubaifeel/skyclick](https://github.com/metahubaifeel/skyclick#readme) | 0 | Unknown | **Yes** | OpenAI-compatible API | Unknown |
-| [mk-2007/Autonomus_Agent_for_Windows-SkyDive-Alternative-](https://github.com/mk-2007/Autonomus_Agent_for_Windows-SkyDive-Alternative-#readme) | 0 | Unknown | **Unknown** | Unknown | Unknown |
+| [mk-2007/Autonomus_Agent_for_Windows-SkyDive-Alternative-](https://github.com/mk-2007/Autonomus_Agent_for_Windows-SkyDive-Alternative-#readme) | 0 | Windows | **Unknown** | Gemini | Unknown |
 | [NithinSGowda/dsh-skyfall](https://github.com/NithinSGowda/dsh-skyfall#readme) | 0 | macOS | **Unknown** | DeepSeek Harness | Unknown |
 | [Nomi011/NoseDive-](https://github.com/Nomi011/NoseDive-#readme) | 0 | Android | **Unknown** | Unknown | Unknown |
 | [nullarch/skydive-mcp](https://github.com/nullarch/skydive-mcp#readme) | 0 | macOS | **No** | OpenAI Skydive | No |

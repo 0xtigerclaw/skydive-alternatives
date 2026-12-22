@@ -17,14 +17,47 @@ function tile(index) {
   const path=pattern.split('/').map((s,y)=>[...s].map((v,x)=>v==='1'?'M'+x+' '+y+'h1v1h-1z':'').join('')).join('');
   return '<span class="tile" style="background:'+bg+'"><svg aria-hidden="true" shape-rendering="crispEdges" viewBox="-1 -1 12 11"><path fill="'+fg+'" d="'+path+'"/></svg></span>';
 }
-let view="all",limit=30,filtered=[];
-const url=new URL(location.href);
-for(const id of choices) if(url.searchParams.has(id)) {
-  $(id).value=url.searchParams.get(id);
-  if($(id).selectedIndex===-1)$(id).selectedIndex=0;
+let view='all',limit=30,filtered=[];
+const fields=['platform','support','local','order'];
+const options=Object.fromEntries(fields.map(id=>[id,Array.from($(id).options)]));
+const scopeValues={};
+for(const tab of ['all','featured','setup']){
+  const group=projects.filter(p=>skyFilters.belongs(p,tab));
+  scopeValues[tab]={
+    platform:new Set(group.flatMap(p=>skyFilters.platforms(p,tab))),
+    support:new Set(group.map(p=>p.any)),
+    local:new Set(group.map(p=>p.local)),
+    order:new Set(tab==='setup'?['suggested','stars','asc','desc']:['stars','asc','desc'])
+  };
 }
-const listParam=url.searchParams.get('list');
-view=listParam==='short'?'featured':listParam==='setup'?'setup':'all';
+function readURL(){
+  const params=new URLSearchParams(location.search);
+  const list=params.get('list')?.toLowerCase();
+  view=list==='short'?'featured':list==='setup'?'setup':'all';
+  $('query').value=skyFilters.normalize(params.get('query')||'');
+  for(const id of fields){
+    let value=params.get(id)?.trim().toLowerCase();
+    if(id==='platform'&&value==='iphone')value='ios';
+    const option=options[id].find(o=>o.value.toLowerCase()===value);
+    $(id).value=id==='order'&&!scopeValues[view].order.has(option?.value)?skyFilters.defaultOrder(view):option?.value||'';
+  }
+}
+function syncOptions(){
+  for(const id of fields){
+    for(const option of options[id]){
+      // Keep an incoming selection visible, even if this tab has no matches for it.
+      const unavailable=!!option.value&&!scopeValues[view][id].has(option.value)&&!option.selected;
+      option.hidden=unavailable;
+      option.disabled=unavailable;
+    }
+  }
+}
+function switchView(next){
+  const wasDefault=$('order').value===skyFilters.defaultOrder(view);
+  view=next;
+  if(wasDefault)$('order').value=skyFilters.defaultOrder(next);
+  render();
+}
 const guides=projects.filter(p=>p.guide);
 for(const [id,count] of [['all',projects.length],['featured',projects.filter(p=>p.featured).length],['setup',guides.length]]) {
   $(id).querySelector('b').textContent=count;
@@ -48,16 +81,20 @@ function guideCard(p,i){
 function showGuides(active){
   $('guided').hidden=$('instructions').hidden=!active;
   document.querySelector('.table').hidden=active;
-  if(!active)return;
-  const phone=$('platform').value==='iOS';
-  const windows=$('platform').value==='Windows';
-  const local=$('local').value==='Yes';
+  if(!active){$('instructions').replaceChildren();return;}
+  $('guided').hidden=!filtered.length;
+
+  const phone=filtered.length>0&&filtered.every(p=>p.guide.platform==='iOS');
+  const windows=filtered.length>0&&filtered.every(p=>p.guide.platform==='Windows');
+  const local=filtered.every(p=>p.local==='Yes');
   $('guideHeading').textContent=phone?'What runs on your iPhone?':windows&&local?'Run a local model on Windows':'Choose a model and set it up';
-  $('guideSummary').textContent=phone?
-    'None of these seven projects documents an on-device iPhone planner. Five control the phone and two connect to a Mac. Check each setup before sharing your display.':
-    'For Windows, start with Opensky for a built-in model or OpenDive if you already use Ollama. After setup, test with a blank document and disconnect the network to check which features still work offline.';
-  if(phone&&local){
-    $('guideSummary').textContent='Running controls on your phone can still involve sending screenshots to a remote model. The seven guides explain which service each project uses.';
+  const has=repo=>filtered.some(p=>p.repo===repo);
+  if(phone){
+    $('guideSummary').textContent='The reviewed iPhone projects use remote models. Check whether each guide covers control of your phone or access to a Mac before sharing your display.';
+  }else if(has('saadkamal/opensky')&&has('sourabhsinha396/opendive')){
+    $('guideSummary').textContent='For Windows, start with Opensky for a built-in model or OpenDive if you already use Ollama. After setup, try a blank document offline to check which features still work.';
+  }else{
+    $('guideSummary').textContent=local?'Check every active provider, including speech and verification. Try a test document offline before sharing sensitive data.':'Expand a guide for installation steps, model requirements and links to the project documentation.';
   }
   $('instructions').innerHTML=filtered.map(guideCard).join('');
 }
@@ -76,28 +113,17 @@ function row(p) {
     '<td><button class="expand'+(p.guide?' hasGuide':'')+'" aria-expanded="false" aria-label="'+(p.guide?'Setup guide for ':'Model details for ')+safe(p.repo)+'">'+(p.guide?'Setup':'')+icon('down')+'</button></td></tr>'+
     '<tr class="detail" hidden><td colspan="7"><p><strong>'+safe(p.models||'Model support unknown')+'</strong></p>'+detail+'</td></tr>';
 }
-function render(reset=true) {
-  if(reset)limit=30;
-  const terms=$('query').value.trim().toLowerCase().split(/\s+/);
-  filtered=projects.filter(p=>{
-    const corpus=[p.name,p.repo,p.lang,p.models,p.note,...p.platforms,p.guide?.method,p.guide?.role,p.guide?.build,p.platforms.includes("iOS")?"iPhone":""].join(' ').toLowerCase();
-    return (view==='all'||(view==='featured'?p.featured:p.guide))&&(!$('support').value||p.any===$('support').value)&&
-      (!$('local').value||p.local===$('local').value)&&(!$('platform').value||(view==='setup'?p.guide.platform===$('platform').value:p.platforms.includes($('platform').value)))&&terms.every(t=>corpus.includes(t));
-  });
-  const order=$('order').value;
-  filtered.sort((a,b)=>order==='stars'?b.stars-a.stars:(order==='asc'?1:-1)*a.name.localeCompare(b.name));
+function render(){
+  limit=30;
+  syncOptions();
+  const filters=Object.fromEntries(choices.map(id=>[id,$(id).value]));
+  filters.query=skyFilters.normalize(filters.query);
   const isSetup=view==='setup';
-  const iosLocal=$('platform').value==='iOS'&&$('local').value==='Yes';
-  $('empty').querySelector('h2').textContent=iosLocal?'No documented local iPhone planner':'No matching projects';
+  filtered=skyFilters.search(projects,{...filters,view});
+  const iosLocal=filters.platform==='iOS'&&filters.local==='Yes';
+  $('empty').querySelector('h2').textContent=iosLocal?'No documented local iPhone planner':isSetup?'No matching setup guides':view==='featured'?'No matching shortlisted projects':'No matching projects';
   $('reset').textContent=iosLocal?'See all iPhone guides':'Reset filters';
-  for(const option of $('platform').options)option.hidden=isSetup&&!['','Windows','iOS'].includes(option.value);
-
-  if(isSetup&&order==='stars'){
-    const priority=['saadkamal/opensky','sourabhsinha396/opendive','EschatiaLabs/localdive'];
-    const rank=p=>priority.includes(p.repo)?priority.indexOf(p.repo):p.local==='Yes'?3:p.guide.role==='Mac companion'?5:4;
-    filtered.sort((a,b)=>rank(a)-rank(b));
-  }
-  $('order').options[0].textContent=isSetup?'Suggested':'Most stars';
+  $('broaden').hidden=filtered.length>0||view==='all'||!skyFilters.search(projects,{...filters,order:'stars'}).length;
   for(const id of ['all','featured','setup'])$(id).setAttribute('aria-pressed',view===id);
   showGuides(isSetup);
   $('rows').innerHTML=isSetup?'':filtered.slice(0,limit).map(row).join('');
@@ -106,15 +132,16 @@ function render(reset=true) {
   $('more').textContent='Show '+Math.min(30,Math.max(filtered.length-limit,0))+' more';
   $('empty').hidden=!!filtered.length;
   $('csv').disabled=!filtered.length;
+  const url=new URL(location.href);
   url.search='';
   for(const id of choices){
-    const value=$(id).value,active=value&&value!=='stars';
+    const value=filters[id],active=id==='order'?value!==skyFilters.defaultOrder(view):!!value;
     if(active)url.searchParams.set(id,value);
     $(id).parentElement.classList.toggle('active',!!active&&id!=='query');
   }
   $('clear').hidden=!url.search;
   if(view!=='all')url.searchParams.set('list',view==='featured'?'short':'setup');
-  if(location.protocol.startsWith('http'))history.replaceState(null,'',url);
+  if(url.href!==location.href&&location.protocol.startsWith('http'))history.replaceState(null,'',url);
 }
 $('rows').onclick=e=>{
   const tr=e.target.closest('.item');
@@ -123,17 +150,23 @@ $('rows').onclick=e=>{
   tr.querySelector('button').setAttribute('aria-expanded',open);
   tr.nextElementSibling.hidden=!open;
 };
-for(const id of choices)$(id).addEventListener('input',()=>render());
-for(const id of ['all','featured','setup'])$(id).onclick=()=>{
-  view=id;
-  if(view==='setup'&&!['Windows','iOS'].includes($('platform').value))$('platform').value='';
+$('query').addEventListener('input',render);
+$('query').addEventListener('blur',()=>{$('query').value=skyFilters.normalize($('query').value)});
+for(const id of fields)$(id).addEventListener('change',render);
+for(const id of ['all','featured','setup'])$(id).onclick=()=>{if(view!==id)switchView(id)};
+$('broaden').onclick=()=>switchView('all');
+function clearFilters(platform=''){
+  $('query').value=$('support').value=$('local').value='';
+  $('platform').value=platform;
+  $('order').value=skyFilters.defaultOrder(view);
   render();
-};
-$('clear').onclick=()=>{for(const id of choices)$(id).value=id==='order'?'stars':'';render()};
+  $('query').focus({preventScroll:true});
+}
+$('clear').onclick=()=>clearFilters();
 $('reset').onclick=()=>{
   if($('platform').value==='iOS'&&$('local').value==='Yes'){
-    view='setup';$('query').value=$('support').value=$('local').value='';render();
-  } else $('clear').click();
+    view='setup';clearFilters('iOS');
+  }else clearFilters();
 };
 $('more').onclick=()=>{
   const prior=limit;
@@ -156,4 +189,8 @@ $('csv').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}));
   a.download='skyindex.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
+readURL();
 render();
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){readURL();render();}
+});

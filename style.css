@@ -183,3 +183,10 @@ th:nth-child(3){width:15%}th:last-child{width:10%}
 }
 @media(max-width:440px){.tabs b{display:none}.quick a span{display:none}.quick{font-size:12px;gap:8px}.tabs{gap:13px}}
 @media(max-width:360px){.tabs{gap:10px}.tabs button{font-size:12px}.quick{justify-content:flex-start;column-gap:12px}.item .tile{display:none}}
+#broaden{margin-left:18px;color:#1260a6;text-decoration:underline}
+#empty h2{font-size:20px;margin-bottom:10px}
+@media(max-width:380px){
+  .stats{font-size:11px}.stats div{gap:6px}
+  .filters select{font-size:12px}
+  #broaden{margin-left:10px}
+}
