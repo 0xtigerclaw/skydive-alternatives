@@ -569,4 +569,4 @@ SkyIndex is independent of OpenAI. The pixel icons are decorative, not official 
 
 ## Contribute
 
-For corrections, [open an issue](https://github.com/0xtigerclaw/skydive-alternatives/issues/new) with the repository and a link to the relevant documentation. To update the directory, edit `projects.js`, run `node build-readme.mjs` and include the updated README in the same pull request. Open `index.html` directly to preview the static site.
+For corrections, [open an issue](https://github.com/0xtigerclaw/skydive-alternatives/issues/new) with the repository and a link to the relevant documentation. To update the directory, edit `projects.js`, run `node build-readme.mjs` and include the regenerated README and index.html in the same pull request. Run this command after editing scripts or styles too. It updates the URLs for changed files. Run `node check-filters.mjs` to check filtering and sorting. Open `index.html` directly to preview the static site.

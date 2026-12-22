@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 
 const data=readFileSync('projects.js','utf8').trim();
 const projects=JSON.parse(data.slice(data.indexOf('['),-1));
@@ -104,7 +105,16 @@ SkyIndex is independent of OpenAI. The pixel icons are decorative, not official 
 
 ## Contribute
 
-For corrections, [open an issue](https://github.com/0xtigerclaw/skydive-alternatives/issues/new) with the repository and a link to the relevant documentation. To update the directory, edit \`projects.js\`, run \`node build-readme.mjs\` and include the updated README in the same pull request. Open \`index.html\` directly to preview the static site.
+For corrections, [open an issue](https://github.com/0xtigerclaw/skydive-alternatives/issues/new) with the repository and a link to the relevant documentation. To update the directory, edit \`projects.js\`, run \`node build-readme.mjs\` and include the regenerated README and index.html in the same pull request. Run this command after editing scripts or styles too. It updates the URLs for changed files. Run \`node check-filters.mjs\` to check filtering and sorting. Open \`index.html\` directly to preview the static site.
 `;
 writeFileSync('README.md',body);
 console.log(projects.length+' projects, '+shortlist.length+' shortlisted.');
+
+// GitHub Pages caches each file independently. Refresh the asset URLs together
+// with the directory so a new HTML response cannot pick up stale filters.
+const html=readFileSync('index.html','utf8');
+const updated=html.replace(/((?:src|href)=")(app\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
+  const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
+  return prefix+file+'?v='+hash+'"';
+});
+if(updated!==html)writeFileSync('index.html',updated);
