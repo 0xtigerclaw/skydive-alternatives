@@ -6,6 +6,32 @@ Compare **265 Skydive alternatives and related projects** by platform, model cho
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
 
+## Computer-Use Models
+
+[Explore 17 model entries](https://0xtigerclaw.github.io/skydive-alternatives/?list=models) · [Local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&mode=Local) · [All local-capable projects](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes)
+
+Each model links to setup instructions and primary sources. Local refers to the listed role. Conditional entries require an extra checkpoint or a compatible runtime. A custom integration requires your own adapter. A model that points at a button still needs a separate agent to manage the task.
+
+| Model | Role | Runs locally | Runtime | Documented agent |
+| --- | --- | --- | --- | --- |
+| [DeskForge-Gemma4-E4B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deskforge) | Grounding | Yes | vLLM, Transformers | Custom integration |
+| [DeskForge-Gemma4-E4B GGUF](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deskforge-gguf) | Grounding | Conditional | llama.cpp | Custom integration |
+| [Qwen3-VL 2B Instruct](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=qwen3-vl-2b) | Vision planner | Yes | Built-in, Ollama | Opensky |
+| [Qwen3-VL 4B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=qwen3-vl-4b) | Vision planner | Yes | Ollama | OpenDive (sourabhsinha396), Opensky |
+| [Dexter-1 0.8B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=dexter) | Pointer control | Yes | MLX, PyTorch | Freefall, OpenSkydive (Steelman), OpenPeeP |
+| [Deixis 0.8B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deixis-tiny) | Grounding | Yes | Ollama | localdive |
+| [Qwen3.5 2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=qwen35-tiny) | Vision planner | Yes | Ollama | localdive |
+| [Deixis 4B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deixis-balanced) | Grounding | Yes | Ollama | localdive |
+| [Qwen3.5 4B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=qwen35-balanced) | Vision planner | Yes | Ollama | localdive |
+| [LFM3-VL 2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=lfm3) | Vision planner | Yes | Ollama, LM Studio | localdive |
+| [UI-TARS 1.5 7B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=ui-tars) | Desktop actions | Yes | vLLM, Transformers | UI-TARS Desktop |
+| [OpenCUA 7B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=opencua) | Desktop actions | Yes | vLLM, Transformers | OpenCUA reference agent |
+| [GUI-Actor 2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=gui-actor) | Grounding | Yes | PyTorch, Transformers | Custom integration |
+| [ShowUI 2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=showui) | Grounding | Yes | Transformers, PyTorch | Custom integration |
+| [Gemma 4 12B Browser Agent Run 14](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=run14) | Browser actions | Conditional | Transformers, PEFT | Custom integration |
+| [FunctionGemma 270M](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=functiongemma) | Tool routing | Yes | Ollama, Transformers | Custom integration |
+| [Gemini Live](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=gemini-live) | Realtime voice | No | Google API | iCode Dive, Opensky |
+
 ## Windows local setup
 
 [Compare the 8 Windows guides with local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=setup&platform=Windows&local=Yes) · [All setup guides](https://0xtigerclaw.github.io/skydive-alternatives/?list=setup) · [iPhone options](#iphone-options)

@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import models from './models.js';
 import {createHash} from 'node:crypto';
 
 const data=readFileSync('projects.js','utf8').trim();
@@ -52,6 +53,16 @@ Compare **${projects.length} Skydive alternatives and related projects** by plat
 [**Browse the directory**](${site}) · [Bring your own model](${site}?support=Yes) · [Local inference](${site}?local=Yes) · [Full GitHub table](#full-index)
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
+
+## Computer-Use Models
+
+[Explore ${models.length} model entries](${site}?list=models) · [Local models](${site}?list=models&mode=Local) · [All local-capable projects](${site}?local=Yes)
+
+Each model links to setup instructions and primary sources. Local refers to the listed role. Conditional entries require an extra checkpoint or a compatible runtime. A custom integration requires your own adapter. A model that points at a button still needs a separate agent to manage the task.
+
+| Model | Role | Runs locally | Runtime | Documented agent |
+| --- | --- | --- | --- | --- |
+${models.map(m=>'| ['+m.name+']('+site+'?list=models&model='+m.id+') | '+m.role+' | '+(m.mode==='Hosted'?'No':m.mode==='Local'?'Yes':'Conditional')+' | '+m.runtimes.join(', ')+' | '+(m.agents.join(', ')||'Custom integration')+' |').join('\n')}
 
 ## Windows local setup
 
@@ -113,7 +124,7 @@ console.log(projects.length+' projects, '+shortlist.length+' shortlisted.');
 // GitHub Pages caches each file independently. Refresh the asset URLs together
 // with the directory so a new HTML response cannot pick up stale filters.
 const html=readFileSync('index.html','utf8');
-const updated=html.replace(/((?:src|href)=")(app\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
+const updated=html.replace(/((?:src|href)=")(app\.js|model-view\.js|models\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
   const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
   return prefix+file+'?v='+hash+'"';
 });

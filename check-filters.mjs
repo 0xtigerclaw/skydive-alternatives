@@ -52,3 +52,17 @@ assert.ok(search({query:'Ollama opensky',platform:'Windows',local:'Yes'}).every(
 assert.deepEqual(ids(search({view:'setup',platform:'Windows',local:'No'})),['icodehq/icode-dive']);
 for(const p of projects)assert.ok(search({query:p.repo}).includes(p),p.repo);
 console.log('Passed',checked,'filter and sort combinations,',projects.length,'repository searches and targeted search checks.');
+
+import models from './models.js';
+assert.equal(models.length,new Set(models.map(m=>m.id)).size);
+for(const model of models){
+  assert.match(model.id,/^[a-z0-9-]+$/);
+  assert.ok(['Local','Conditional','Hosted'].includes(model.mode));
+  assert.ok(model.steps.length>=2&&model.runtimes.length&&model.memory&&model.score);
+  assert.ok(Object.keys(model.links).length>=2);
+  assert.ok(Object.values(model.links).every(url=>new URL(url).protocol==='https:'));
+}
+assert.ok(models.find(m=>m.id==='dexter').agents.includes('Freefall'));
+assert.equal(models.find(m=>m.id==='deskforge').agents.length,0);
+assert.equal(models.find(m=>m.id==='deskforge-gguf').mode,'Conditional');
+console.log('Checked metadata and source links for',models.length,'models.');

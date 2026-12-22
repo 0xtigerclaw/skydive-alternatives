@@ -6,10 +6,12 @@
 <title>Skydive alternatives | SkyIndex</title>
 <meta name="description" content="Search 265 Skydive alternatives and related projects. Compare compatible models, local inference, operating systems and GitHub repositories.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=37fe7d4e9eac">
+<link rel="stylesheet" href="style.css?v=010ee688b17e">
 <script defer src="projects.js?v=6f687b83b504"></script>
 <script defer src="filters.js?v=efa537dc1183"></script>
-<script defer src="app.js?v=3ba2a63ea3bc"></script>
+<script defer src="models.js?v=32c5f7906e8b"></script>
+<script defer src="model-view.js?v=02d82b77780a"></script>
+<script defer src="app.js?v=4b9b7e5a897b"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -32,10 +34,26 @@
 </div></section>
 <section class="wrap directory" aria-label="Project directory">
 <div class="bar">
-<div class="tabs"><button id="all" aria-pressed="true">All projects <b>265</b></button><button id="featured" aria-pressed="false">Shortlist <b>29</b></button><button id="setup" aria-pressed="false">Setup guides <b>16</b></button></div>
+<div class="tabs"><button id="all" aria-pressed="true"><span class="long">All projects</span><span class="short">Projects</span> <b>265</b></button><button id="featured" aria-pressed="false">Shortlist <b>29</b></button><button id="setup" aria-pressed="false"><span class="long">Setup guides</span><span class="short">Guides</span> <b>16</b></button><button id="models" aria-pressed="false" aria-label="Computer-Use Models"><span class="long">Computer-Use Models</span><span class="short">Models</span><b>17</b></button></div>
 <button id="csv" aria-label="Export CSV"><svg><use href="#download"/></svg> Export CSV</button>
 </div>
-<div class="quick"><strong>Run a local model</strong><a href="?list=setup&amp;platform=Windows&amp;local=Yes">Windows setup <span>→</span></a><a href="?local=Yes">All local options <span>→</span></a><a href="?list=setup&amp;platform=iOS">iPhone options <span>→</span></a></div>
+<section id="modelPanel" hidden aria-label="Computer-Use Models">
+<div class="modelHeading"><div><h2>Computer-Use Models</h2><p>Compare local runtimes, hardware needs and documented agent integrations.</p></div><button id="localModels" aria-pressed="false">Local models only</button></div>
+<div class="filters" id="modelFilters">
+<label class="search"><svg><use href="#search"/></svg><input id="mq" type="search" placeholder="Model, agent or runtime…" aria-label="Search models"><kbd>/</kbd></label>
+<label><select id="role" aria-label="Model role"><option value="">All roles</option></select><svg><use href="#down"/></svg></label>
+<label><select id="runtime" aria-label="Runtime"><option value="">All runtimes</option></select><svg><use href="#down"/></svg></label>
+<label><select id="agent" aria-label="Agent integration"><option value="">All agents</option><option value="documented">Documented only</option><option value="custom">Custom integration</option></select><svg><use href="#down"/></svg></label>
+<label><select id="mode" aria-label="Model availability"><option value="">All deployments</option><option value="Local">Local</option><option value="Conditional">Conditional</option><option value="Hosted">Hosted</option></select><svg><use href="#down"/></svg></label>
+</div>
+<div class="stats"><div><span id="modelCount" aria-live="polite"></span><button id="modelClear" hidden>Clear filters</button></div><button class="explain">How to read this</button></div>
+<div id="modelRows"></div>
+<div id="modelEmpty" hidden><h2>No matching models</h2><button id="modelReset">Reset filters</button></div>
+<p class="methodology">Compatibility comes from model cards and project documentation. Conditional entries require an additional checkpoint or a compatible vision runtime. Memory figures labeled as weight estimates exclude the runtime and context. Scores come from different tests and are not a ranking.</p>
+</section>
+<div id="projectPanel">
+<div class="quick"><strong>Run a local model</strong><a href="?list=setup&amp;platform=Windows&amp;local=Yes">Windows setup <span>→</span></a><a id="localShortcut" href="?local=Yes">All local options <span>→</span></a><a href="?list=setup&amp;platform=iOS">iPhone options <span>→</span></a></div>
+<div id="localBanner" hidden><div><strong id="localCount"></strong><p>At least one planning or decision model can run locally. Speech and other services may still use the cloud.</p></div><a href="?list=models&amp;mode=Local">See local models →</a></div>
 <div class="filters">
 <label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="Search projects, owners and models" placeholder="Project, owner or model…" id="query"><kbd>/</kbd></label>
 <label><select id="platform" aria-label="Platform"><option value="">Platform</option><option>macOS</option><option>Windows</option><option>Linux</option><option>Android</option><option value="iOS">iPhone (iOS)</option></select><svg><use href="#down"/></svg></label>
@@ -56,11 +74,13 @@
 <div id="empty" hidden><h2>No matching projects</h2><button id="reset">Reset filters</button><button hidden id="broaden">Search all projects</button></div>
 <noscript>For the full directory without JavaScript, see the <a href="https://github.com/0xtigerclaw/skydive-alternatives#readme">GitHub table</a>.</noscript>
 <button id="more">Show more</button>
+</div>
 </section>
 </main>
 <footer class="wrap"><span>Based on <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">Awesome Skydive Alternatives ↗</a></span><button class="explain">How we label model support</button></footer>
 <dialog aria-labelledby="guideTitle"><form method="dialog"><button aria-label="Close" autofocus>×</button></form>
 <h2 id="guideTitle">How to read SkyIndex</h2>
+<p><strong>Computer-Use Models</strong> lists model releases, variants and a hosted comparison. Local means the listed role can run on your machine. Conditional means you need extra components or runtime support. A named agent has a documented pairing. Custom integration means you must supply the connection yourself.</p>
 <p>Search project names, owners or models. Use a platform name or “local” to match the corresponding filter. In Setup guides the platform identifies the system covered by the instructions.</p>
 <p><strong>Any model?</strong> refers to the model that plans actions. Even a flexible agent may need vision, tool calling, a specific API or a separate realtime voice model.</p>
 <dl>

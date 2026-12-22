@@ -33,6 +33,7 @@ for(const tab of ['all','featured','setup']){
 function readURL(){
   const params=new URLSearchParams(location.search);
   const list=params.get('list')?.toLowerCase();
+  if(list==='models'){view='models';modelPage.read(params);return;}
   view=list==='short'?'featured':list==='setup'?'setup':'all';
   $('query').value=skyFilters.normalize(params.get('query')||'');
   for(const id of fields){
@@ -53,9 +54,9 @@ function syncOptions(){
   }
 }
 function switchView(next){
-  const wasDefault=$('order').value===skyFilters.defaultOrder(view);
+  const wasDefault=$('order').value===skyFilters.defaultOrder(view)||$('order').value==='suggested';
   view=next;
-  if(wasDefault)$('order').value=skyFilters.defaultOrder(next);
+  if(wasDefault&&view!=='models')$('order').value=skyFilters.defaultOrder(next);
   render();
 }
 const guides=projects.filter(p=>p.guide);
@@ -114,6 +115,11 @@ function row(p) {
     '<tr class="detail" hidden><td colspan="7"><p><strong>'+safe(p.models||'Model support unknown')+'</strong></p>'+detail+'</td></tr>';
 }
 function render(){
+  const inModels=view==='models';
+  for(const id of ['all','featured','setup','models'])$(id).setAttribute('aria-pressed',view===id);
+  $('projectPanel').hidden=inModels;
+  $('modelPanel').hidden=!inModels;
+  if(inModels){modelPage.render();return;}
   limit=30;
   syncOptions();
   const filters=Object.fromEntries(choices.map(id=>[id,$(id).value]));
@@ -124,7 +130,13 @@ function render(){
   $('empty').querySelector('h2').textContent=iosLocal?'No documented local iPhone planner':isSetup?'No matching setup guides':view==='featured'?'No matching shortlisted projects':'No matching projects';
   $('reset').textContent=iosLocal?'See all iPhone guides':'Reset filters';
   $('broaden').hidden=filtered.length>0||view==='all'||!skyFilters.search(projects,{...filters,order:'stars'}).length;
-  for(const id of ['all','featured','setup'])$(id).setAttribute('aria-pressed',view===id);
+  const localView=view==='all'&&filters.local==='Yes';
+  const allLocal=localView&&!filters.platform&&!filters.support&&!filters.query;
+  if(allLocal)limit=filtered.length;
+  $('localBanner').hidden=!localView;
+  $('localCount').textContent=filtered.length+' local-capable '+(filtered.length===1?'project':'projects')+(allLocal?' · Showing all results':'');
+  if(allLocal)$('localShortcut').setAttribute('aria-current','page');
+  else $('localShortcut').removeAttribute('aria-current');
   showGuides(isSetup);
   $('rows').innerHTML=isSetup?'':filtered.slice(0,limit).map(row).join('');
   $('results').textContent=filtered.length+' project'+(filtered.length===1?'':'s');
@@ -153,7 +165,7 @@ $('rows').onclick=e=>{
 $('query').addEventListener('input',render);
 $('query').addEventListener('blur',()=>{$('query').value=skyFilters.normalize($('query').value)});
 for(const id of fields)$(id).addEventListener('change',render);
-for(const id of ['all','featured','setup'])$(id).onclick=()=>{if(view!==id)switchView(id)};
+for(const id of ['all','featured','setup','models'])$(id).onclick=()=>{if(view!==id)switchView(id)};
 $('broaden').onclick=()=>switchView('all');
 function clearFilters(platform=''){
   $('query').value=$('support').value=$('local').value='';
@@ -179,18 +191,43 @@ $('more').onclick=()=>{
 for(const el of document.querySelectorAll('.explain,#guide'))el.onclick=()=>document.querySelector('dialog').showModal();
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest('input,select,dialog')){
-    e.preventDefault();$('query').focus();
+    e.preventDefault();$(view==='models'?'mq':'query').focus();
   }
 });
 $('csv').onclick=()=>{
+  if(view==='models'){modelPage.exportCSV();return;}
   const rows=[['Repository','Stars','Platforms','Any model?','Models and providers','Local inference','Notes','Source','Setup platform','Role','Local setup or provider','Setup steps','Documentation','License','Latest commit checked','Release','Release date','Releases URL'],...filtered.map(p=>[p.repo,p.stars,p.platforms.join(', ')||'Unknown',p.any,p.models||'Unknown',p.local,p.note,'https://github.com/'+p.repo,p.guide?.platform,p.guide?.role,p.guide?.method,p.guide?.steps.join(' '),p.guide?.docs,p.guide?.license,p.guide?.commit,p.guide?.release,p.guide?.released,p.guide?.releaseURL])];
+  saveCSV(rows,'skyindex.csv');
+};
+function saveCSV(rows,name){
   const file=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}));
-  a.download='skyindex.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
-readURL();
-render();
+const modelPage=createModelPage();
+$('models').querySelector('b').textContent=computerModels.length;
+function restore(){
+  readURL();
+  render();
+}
+function focusDirectory(){
+  document.querySelector('.bar').scrollIntoView({block:'start'});
+}
+for(const link of document.querySelectorAll('.quick a,#localBanner a')){
+  link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0||!location.protocol.startsWith('http'))return;
+    event.preventDefault();
+    if(link.href!==location.href)history.pushState(null,'',link.href);
+    restore();
+    focusDirectory();
+  });
+}
+restore();
+if(location.search&&location.protocol.startsWith('http')&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  requestAnimationFrame(focusDirectory);
+}
+window.addEventListener('popstate',restore);
 window.addEventListener('pageshow',event=>{
   if(event.persisted){readURL();render();}
 });
