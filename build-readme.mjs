@@ -9,11 +9,36 @@ for(const p of projects){
   assert.match(p.repo,/^[\w.-]+\/[\w.-]+$/);
   assert.ok(['Yes','Limited','No','Unknown','N/A'].includes(p.any));
   assert.ok(['Yes','No','Unknown','N/A'].includes(p.local));
-  assert.ok(p.platforms.every(x=>['macOS','Windows','Linux','Android'].includes(x)));
+  assert.ok(p.platforms.every(x=>['macOS','Windows','Linux','Android','iOS'].includes(x)));
   assert.ok(Number.isInteger(p.stars)&&p.stars>=0);
   assert.ok(!p.featured||p.any!=='Unknown');
 }
 const site='https://0xtigerclaw.github.io/skydive-alternatives/';
+const guides=projects.filter(p=>p.guide);
+const windows=guides.filter(p=>p.guide.platform==='Windows');
+const phones=guides.filter(p=>p.guide.platform==='iOS');
+for(const p of guides){
+  const g=p.guide;
+  assert.ok(p.platforms.includes(g.platform));
+  assert.ok(g.steps.length>=2&&g.build&&g.method&&g.license);
+  assert.ok(['Yes','No'].includes(p.local));
+  assert.ok(g.docs.startsWith('https://github.com/'+p.repo+'/'));
+  assert.match(g.sha,/^[a-f0-9]{40}$/);
+}
+const guideTable=items=>[
+  '| Project | Local planner | Model or service | Setup | Release checked |',
+  '| --- | --- | --- | --- | --- |',
+  ...items.map(p=>{
+    const g=p.guide;
+    return '| ['+p.name+']('+g.docs+') · '+p.repo.split('/')[0]+' | **'+p.local+'** | '+g.method+' | '+g.build+' | ['+(g.release||'No GitHub release')+']('+g.releaseURL+') |';
+  })
+].join('\n');
+const guideSteps=items=>items.map(p=>{
+  const g=p.guide;
+  return ['<details>','<summary>'+p.name+' · '+g.role+' · '+g.method+'</summary>','',p.note,'',
+    ...g.steps.map((step,i)=>(i+1)+'. '+step),'',
+    '[Instructions]('+g.docs+') · [Commit checked '+g.commit+'](https://github.com/'+p.repo+'/commit/'+g.sha+') · '+g.license,'','</details>'].join('\n');
+}).join('\n\n');
 const table=(items)=>[
   '| GitHub project | Stars | Platforms | Any model? | Models and providers | Local inference |',
   '| --- | ---: | --- | --- | --- | --- |',
@@ -26,6 +51,26 @@ Compare **${projects.length} Skydive alternatives and related projects** by plat
 [**Browse the directory**](${site}) · [Bring your own model](${site}?support=Yes) · [Local inference](${site}?local=Yes) · [Full GitHub table](#full-index)
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
+
+## Windows local setup
+
+[Compare the ${windows.filter(p=>p.local==='Yes').length} Windows guides with local models](${site}?list=setup&platform=Windows&local=Yes) · [All setup guides](${site}?list=setup) · [iPhone options](#iphone-options)
+
+For the simplest install, use **Opensky** and choose **Keep it on this PC**. If you already have Ollama, **OpenDive by sourabhsinha396** lets you select a local vision model. A local planner can still use remote speech or verification. Check every active provider before sharing a screen.
+
+${guideTable(windows)}
+
+Expand a project for setup steps. Try the first request in a blank document and keep the stop control accessible.
+
+${guideSteps(windows)}
+
+## iPhone options
+
+[See iPhone guides](${site}?list=setup&platform=iOS). Five projects control the phone. Pocketdive and Scubadive connect to a Mac. None of these seven documents a fully on-device iPhone planner. Check which service receives screen and voice data before pairing.
+
+${guideTable(phones)}
+
+${guideSteps(phones)}
 
 ## What does “Any model?” mean?
 
@@ -53,7 +98,7 @@ ${table(projects)}
 
 ## Sources and limitations
 
-The repository list, star counts and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot uses the December 2026 index. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes eight additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 

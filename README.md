@@ -1,10 +1,245 @@
 # SkyIndex 🪂
 
-Compare **257 Skydive alternatives and related projects** by platform, model choice and local inference.
+Compare **265 Skydive alternatives and related projects** by platform, model choice and local inference.
 
 [**Browse the directory**](https://0xtigerclaw.github.io/skydive-alternatives/) · [Bring your own model](https://0xtigerclaw.github.io/skydive-alternatives/?support=Yes) · [Local inference](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes) · [Full GitHub table](#full-index)
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
+
+## Windows local setup
+
+[Compare the 8 Windows guides with local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=setup&platform=Windows&local=Yes) · [All setup guides](https://0xtigerclaw.github.io/skydive-alternatives/?list=setup) · [iPhone options](#iphone-options)
+
+For the simplest install, use **Opensky** and choose **Keep it on this PC**. If you already have Ollama, **OpenDive by sourabhsinha396** lets you select a local vision model. A local planner can still use remote speech or verification. Check every active provider before sharing a screen.
+
+| Project | Local planner | Model or service | Setup | Release checked |
+| --- | --- | --- | --- | --- |
+| [Freefall](https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md) · walidboulanouar | **Yes** | Ollama planner | Windows x64 MSI · unsigned preview | [v0.3.0](https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0) |
+| [Opensky](https://github.com/saadkamal/opensky/blob/5c2ade734129fccf3c625f95fe31f2262b5455cc/docs/local.md) · saadkamal | **Yes** | Built-in Qwen3-VL 2B | Signed x64 EXE or portable ZIP | [v0.9.9](https://github.com/saadkamal/opensky/releases/tag/v0.9.9) |
+| [DeskDive](https://github.com/lymvista/DeskDive/blob/50f0b03a6792bba593bbe6c72013dd4a2f12b6db/docs/configuration.md) · lymvista | **Yes** | Ollama + optional Whisper | Windows x64 ZIP · Rust CLI | [v0.4.2](https://github.com/lymvista/DeskDive/releases/tag/v0.4.2) |
+| [iCode Dive](https://github.com/icodehq/icode-dive/blob/863e63f98e53462cb5e126db66bda1ebf959693a/README.md) · icodehq | **No** | Hosted realtime voice | Windows x64 EXE · unsigned builds | [v0.5.7](https://github.com/icodehq/icode-dive/releases/tag/v0.5.7) |
+| [localdive](https://github.com/EschatiaLabs/localdive/blob/cc99a8bb12fb1592421b7d0d9be670f18c0f488a/README.md) · EschatiaLabs | **Yes** | Ollama + local speech | Windows · Scoop, npm or pipx | [v0.2.5](https://github.com/EschatiaLabs/localdive/releases/tag/v0.2.5) |
+| [Dive Makeup](https://github.com/web-casa/divemakeup/blob/56f29b57d9ab7266b5fa34ed3cce9af9509fbb7d/README.md) · web-casa | **Yes** | Local Engine | Windows 10/11 · x64 or ARM64 ZIP | [v0.7.12](https://github.com/web-casa/divemakeup/releases/tag/v0.7.12) |
+| [OpenDive](https://github.com/sourabhsinha396/opendive/blob/b4bbcde1ea471039c50b90dae9d7d5d7d543be62/README.md) · sourabhsinha396 | **Yes** | Ollama + local voice | Windows x64 MSI | [v0.1.7](https://github.com/sourabhsinha396/opendive/releases/tag/v0.1.7) |
+| [Agent S](https://github.com/simular-ai/Agent-S/pull/268) · simular-ai | **Yes** | Ollama in Windows preview | Windows 10/11 x64 · EXE or portable ZIP | [v0.3.21](https://github.com/simular-ai/Agent-S/releases/tag/v0.3.21) |
+| [UFO](https://github.com/microsoft/UFO/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/documents/docs/configuration/models/ollama.md) · microsoft | **Yes** | Ollama for both agents | Windows · Python source install | [v3.0.10](https://github.com/microsoft/UFO/releases/tag/v3.0.10) |
+
+Expand a project for setup steps. Try the first request in a blank document and keep the stop control accessible.
+
+<details>
+<summary>Freefall · Desktop agent · Ollama planner</summary>
+
+The Windows client is in preview. A local planner can still use a hosted voice or decision service. The CLI dry run below uses typed input and a local decider.
+
+1. Check the MSI against the release checksums. For the CLI path, follow the repository’s Python installation guide and confirm `freefall doctor` works.
+2. Start Ollama and download the local vision model with `ollama pull qwen3-vl:4b`. The planner uses the provider prefix ollama: followed by the model ID.
+3. Open an empty editor and try `freefall run --dry-run --provider ollama:qwen3-vl:4b --decider local --text "Find the File menu"`. Check the listed services before sharing a screen. Dry run prevents real actions, not capture.
+
+[Instructions](https://github.com/walidboulanouar/freefall/blob/67d375713405aab12cea4bc5eadab121d822af71/README.md) · [Commit checked 2026-12-18](https://github.com/walidboulanouar/freefall/commit/67d375713405aab12cea4bc5eadab121d822af71) · MIT
+
+</details>
+
+<details>
+<summary>Opensky · Desktop agent · Built-in Qwen3-VL 2B</summary>
+
+Start here for Windows. The built-in option runs vision and speech on your PC after one download. Live cloud connections send data to their providers.
+
+1. Install the signed Windows x64 build. In setup choose “Keep it on this PC” and finish the 1.9 GB download.
+2. Try pointing at a button in an empty editor while disconnected. No Ollama installation or API key is required for this mode.
+3. For a different model, start Ollama on the same PC and run `ollama pull qwen3-vl:2b-instruct`. In Settings → Your AI → Switch, choose “Connect your own server”. Enter `http://localhost:11434/v1`, connect, select the model and press Continue.
+
+[Instructions](https://github.com/saadkamal/opensky/blob/5c2ade734129fccf3c625f95fe31f2262b5455cc/docs/local.md) · [Commit checked 2026-12-22](https://github.com/saadkamal/opensky/commit/5c2ade734129fccf3c625f95fe31f2262b5455cc) · MIT
+
+</details>
+
+<details>
+<summary>DeskDive · Desktop agent · Ollama + optional Whisper</summary>
+
+The brain reads the screenshot. Speech, decision checks, pointer positioning and verification can all use separate backends.
+
+1. Start Ollama with an installed vision model. Extract the Windows ZIP and open PowerShell in the directory containing deskdive.exe.
+2. Run `.\deskdive.exe ui`. Under Models, set the brain provider to Ollama and supply the exact model ID shown by `ollama list`. Use the local server on this PC.
+3. Start with speech disabled, decide set to local, motor to direct and verify to os. Use step_confirm for individual approvals. Run `.\deskdive.exe doctor --json` and try `.\deskdive.exe run --text-only` before configuring local Whisper.
+
+[Instructions](https://github.com/lymvista/DeskDive/blob/50f0b03a6792bba593bbe6c72013dd4a2f12b6db/docs/configuration.md) · [Commit checked 2026-12-22](https://github.com/lymvista/DeskDive/commit/50f0b03a6792bba593bbe6c72013dd4a2f12b6db) · MIT OR Apache-2.0
+
+</details>
+
+<details>
+<summary>iCode Dive · Coding assistant · Hosted realtime voice</summary>
+
+The live session needs a hosted realtime model. A local coding agent or the offline mock does not replace this connection.
+
+1. Check the Windows build and follow the project’s installation instructions. Pick Qwen Omni Realtime or Gemini Live in onboarding.
+2. Configure the selected service and review microphone and active-window sharing before connecting a coding agent. Use mock mode only for development checks.
+
+[Instructions](https://github.com/icodehq/icode-dive/blob/863e63f98e53462cb5e126db66bda1ebf959693a/README.md) · [Commit checked 2026-12-22](https://github.com/icodehq/icode-dive/commit/863e63f98e53462cb5e126db66bda1ebf959693a) · Apache-2.0
+
+</details>
+
+<details>
+<summary>localdive · Desktop agent · Ollama + local speech</summary>
+
+The default profiles use local models for planning, decisions, pointing and speech. A custom decision endpoint must return first-token log probabilities.
+
+1. Install and start Ollama 0.12.11 or newer. With npm installed, run `npm install -g localdive` in PowerShell. The project also lists Scoop and pipx installation paths.
+2. Run `localdive setup`, select a profile for your hardware and let the models download. Check the installation with `localdive doctor`.
+3. Start `localdive up`. It listens in the background. In a second terminal try `localdive do "Show me the File menu" --show` with an empty editor visible. Mute or quit from the tray when done.
+
+[Instructions](https://github.com/EschatiaLabs/localdive/blob/cc99a8bb12fb1592421b7d0d9be670f18c0f488a/README.md) · [Commit checked 2026-12-22](https://github.com/EschatiaLabs/localdive/commit/cc99a8bb12fb1592421b7d0d9be670f18c0f488a) · Apache-2.0
+
+</details>
+
+<details>
+<summary>Dive Makeup · Desktop tutor · Local Engine</summary>
+
+Local Engine can serve multiple roles. Realtime voice and external model slots can still use hosted services.
+
+1. Use the matching portable Windows archive. Open Control Center → Local Engine and choose the built-in server or connect Ollama or LM Studio running on your PC.
+2. Load a vision-capable model. Check the Primary, Decision, Grounding and Planner selections in Model Studio. Set each active role to a local backend.
+3. Start with text and read-only guidance on a test window. A working offline sandbox alone does not verify that a live model is local.
+
+[Instructions](https://github.com/web-casa/divemakeup/blob/56f29b57d9ab7266b5fa34ed3cce9af9509fbb7d/README.md) · [Commit checked 2026-12-22](https://github.com/web-casa/divemakeup/commit/56f29b57d9ab7266b5fa34ed3cce9af9509fbb7d) · Apache-2.0
+
+</details>
+
+<details>
+<summary>OpenDive · Desktop agent · Ollama + local voice</summary>
+
+This is the Rust app by sourabhsinha396. Its Ollama option supports local model and voice processing.
+
+1. Start Ollama, then download a vision model with `ollama pull qwen3-vl:4b`. Check its name with `ollama list`.
+2. Install the Windows MSI. Choose Add a model → Ollama and select qwen3-vl:4b.
+3. Try a harmless pointing request on a test window. Press Escape to interrupt. Other model choices may use a cloud service.
+
+[Instructions](https://github.com/sourabhsinha396/opendive/blob/b4bbcde1ea471039c50b90dae9d7d5d7d543be62/README.md) · [Commit checked 2026-12-18](https://github.com/sourabhsinha396/opendive/commit/b4bbcde1ea471039c50b90dae9d7d5d7d543be62) · MIT
+
+</details>
+
+<details>
+<summary>Agent S · Desktop agent · Ollama in Windows preview</summary>
+
+The Windows development notes describe local inference and a private desktop. A private workspace can also use a cloud model. Available options depend on the build.
+
+1. Install the Windows x64 desktop release. Check Settings for Ollama support. If the option is missing, consult the Windows preview notes before proceeding.
+2. Use Private for a separate desktop. Follow the WSL 2 setup checklist and choose Ollama as the provider in New agent. Select a vision model that fits available memory.
+3. Confirm the provider and computer before trying a task in the isolated workspace. Avoid selecting OpenRouter for a local run.
+
+[Instructions](https://github.com/simular-ai/Agent-S/pull/268) · [Commit checked 2026-12-21](https://github.com/simular-ai/Agent-S/commit/ca469cb70a134e8777482e812e199f1d0bea4acc) · Apache-2.0
+
+</details>
+
+<details>
+<summary>UFO · Research framework · Ollama for both agents</summary>
+
+Microsoft’s UFO² uses a host agent and an app agent. Configure both locally. The project calls for a context window of at least 20,000 tokens.
+
+1. Follow the UFO² Windows quick start to install the Python dependencies. Start Ollama and pull a vision-capable model. Use the model guide to configure a 32,768-token context with a Modelfile.
+2. Create `config/ufo/agents.yaml` from the template if needed. In both HOST_AGENT and APP_AGENT set API_TYPE to ollama and API_BASE to `http://localhost:11434`.
+3. Set API_MODEL to the exact extended-context model ID and API_KEY to the placeholder ollama. Enable VISUAL_MODE only for vision models. Start a supervised test with `python -m ufo --task local_test`.
+
+[Instructions](https://github.com/microsoft/UFO/blob/eae3c0a8d168c47cb10df0652e293e092eda1078/documents/docs/configuration/models/ollama.md) · [Commit checked 2026-10-14](https://github.com/microsoft/UFO/commit/eae3c0a8d168c47cb10df0652e293e092eda1078) · MIT
+
+</details>
+
+## iPhone options
+
+[See iPhone guides](https://0xtigerclaw.github.io/skydive-alternatives/?list=setup&platform=iOS). Five projects control the phone. Pocketdive and Scubadive connect to a Mac. None of these seven documents a fully on-device iPhone planner. Check which service receives screen and voice data before pairing.
+
+| Project | Local planner | Model or service | Setup | Release checked |
+| --- | --- | --- | --- | --- |
+| [Pocketdive](https://github.com/Samraaj/Pocketdive/blob/8ed41e569441a751750bcad7a55aaf4cd1b4b985/README.md) · Samraaj | **No** | Remote Mac session | iPhone browser + Mac app | [No GitHub release](https://github.com/Samraaj/Pocketdive/releases) |
+| [skydive-ios](https://github.com/JuanQuenga/skydive-ios/blob/10456012c84261a648005dc594c07bde4c5a5370/README.md) · JuanQuenga | **No** | ChatGPT account | iOS 27 · physical iPhone, Xcode 27 | [No GitHub release](https://github.com/JuanQuenga/skydive-ios/releases) |
+| [Mobile Dive](https://github.com/PallavAg/mobile-dive/blob/cff8df9c08cb0ce01e50ca4de4275b73286fecd8/README.md) · PallavAg | **No** | ChatGPT account | iOS 27+ · TestFlight or source | [No GitHub release](https://github.com/PallavAg/mobile-dive/releases) |
+| [Stardive](https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/README.md) · DanielOu1208 | **No** | OpenRouter vision model | iOS 27 · two signed IPAs or Xcode | [v0.1.0-beta.2](https://github.com/DanielOu1208/stardive/releases/tag/v0.1.0-beta.2) |
+| [MuseDive](https://github.com/notef-neighbor/musedive-iphone/blob/9f3711b1d737d3bac5d25921c0e21f6240822515/README.md) · notef-neighbor | **No** | Muse + Bluetooth hardware | iOS 27+ · App Store or signed IPA | [ios-v0.1.3-build12](https://github.com/notef-neighbor/musedive-iphone/releases/tag/ios-v0.1.3-build12) |
+| [Scubadive](https://github.com/HamedMP/scubadive/blob/c97c3f88681d38292e8c57642a9a15999491c70d/README.md) · HamedMP | **No** | Mac drawing and voice | iOS 17+ · Xcode + Mac app | [v0.1.0-alpha.6](https://github.com/HamedMP/scubadive/releases/tag/v0.1.0-alpha.6) |
+| [SkyPhone](https://github.com/anandx/skydive-ios/blob/6470130451b2d5246e930a66ccf7bd1a53e8a254/README.md) · anandx | **No** | ChatGPT account | iOS 27 · experimental fork | [No GitHub release](https://github.com/anandx/skydive-ios/releases) |
+
+<details>
+<summary>Pocketdive · Mac companion · Remote Mac session</summary>
+
+Your phone shows Mac displays and can send voice or camera input. Touch gestures stay on the phone. The agent works on the Mac.
+
+1. Run the Mac app with screen recording access. For voice commands, open Skydive on a supported ChatGPT account.
+2. Scan the Mac menu QR code using your phone. Confirm the digits shown on your own phone at the Mac before sharing any display.
+
+[Instructions](https://github.com/Samraaj/Pocketdive/blob/8ed41e569441a751750bcad7a55aaf4cd1b4b985/README.md) · [Commit checked 2026-12-16](https://github.com/Samraaj/Pocketdive/commit/8ed41e569441a751750bcad7a55aaf4cd1b4b985) · GPL-3.0-only
+
+</details>
+
+<details>
+<summary>skydive-ios · Controls iPhone · ChatGPT account</summary>
+
+The iPhone handles taps and typing. The screen and microphone stream to OpenAI. This client needs Skydive access.
+
+1. Review the Xcode signing and networking requirements. Build for a physical iPhone with Developer Mode enabled.
+2. Connect ChatGPT. In Phone control, follow the local network, VPN and pairing prompts. Verify the screen and touch checks before sharing a test screen.
+
+[Instructions](https://github.com/JuanQuenga/skydive-ios/blob/10456012c84261a648005dc594c07bde4c5a5370/README.md) · [Commit checked 2026-12-19](https://github.com/JuanQuenga/skydive-ios/commit/10456012c84261a648005dc594c07bde4c5a5370) · Apache-2.0
+
+</details>
+
+<details>
+<summary>Mobile Dive · Controls iPhone · ChatGPT account</summary>
+
+Standalone control begins with build 14. Earlier builds may be Mac companions. The phone executes actions while OpenAI receives the display and voice.
+
+1. Check the TestFlight build or use the source guide. Start on trusted Wi-Fi, choose Pair this iPhone and follow the Developer Mode prompts.
+2. Review the temporary VPN request under Check controls. Try Test one tap, then connect a ChatGPT account with Skydive access. End the session with Stop Skydive.
+
+[Instructions](https://github.com/PallavAg/mobile-dive/blob/cff8df9c08cb0ce01e50ca4de4275b73286fecd8/README.md) · [Commit checked 2026-12-22](https://github.com/PallavAg/mobile-dive/commit/cff8df9c08cb0ce01e50ca4de4275b73286fecd8) · MIT
+
+</details>
+
+<details>
+<summary>Stardive · Controls iPhone · OpenRouter vision model</summary>
+
+No Mac is needed during use. The action model receives screenshots, on-screen text and transcripts. Local dictation only affects speech.
+
+1. Enable Developer Mode. Check both release hashes and sign the app and the iCTRL runner, or follow the Xcode build instructions.
+2. Start the runner and pair the app using the project guide. In Settings → API Keys, add and test an OpenRouter key.
+3. Choose a model that accepts screenshots and returns text. Check your speech provider separately before starting Talk.
+
+[Instructions](https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/README.md) · [Commit checked 2026-12-18](https://github.com/DanielOu1208/stardive/commit/9b6167355567ea8e61b223c3ab4e98c788dea256) · Apache-2.0
+
+</details>
+
+<details>
+<summary>MuseDive · Controls iPhone · Muse + Bluetooth hardware</summary>
+
+A nearby ESP32 acts as the mouse and keyboard. The agent requires a Muse account. Windows pairing is marked unverified on hardware.
+
+1. Install MuseDive and prepare a supported Bluetooth LE board using the project guide. Pair the board with your iPhone.
+2. Use Muse Pair on a computer to link your Muse account. Keep the QR code private. Use Stop in MuseDive to end control, even after a call ends.
+
+[Instructions](https://github.com/notef-neighbor/musedive-iphone/blob/9f3711b1d737d3bac5d25921c0e21f6240822515/README.md) · [Commit checked 2026-12-21](https://github.com/notef-neighbor/musedive-iphone/commit/9f3711b1d737d3bac5d25921c0e21f6240822515) · Apache-2.0
+
+</details>
+
+<details>
+<summary>Scubadive · Mac companion · Mac drawing and voice</summary>
+
+The companion can work as a microphone or drawing surface without a key. Live automation uses a paid OpenAI API project.
+
+1. Build the Mac and iPhone apps from compatible releases. Follow the audio driver instructions for Mac pairing.
+2. Choose WebRTC under Phone on the Mac. Select Pair Mac on your iPhone, scan the QR code and confirm. Configure Live separately for AI calls.
+
+[Instructions](https://github.com/HamedMP/scubadive/blob/c97c3f88681d38292e8c57642a9a15999491c70d/README.md) · [Commit checked 2026-12-21](https://github.com/HamedMP/scubadive/commit/c97c3f88681d38292e8c57642a9a15999491c70d) · Apache-2.0
+
+</details>
+
+<details>
+<summary>SkyPhone · Controls iPhone · ChatGPT account</summary>
+
+This fork of skydive-ios shares screen and audio with OpenAI. Public TestFlight availability is unconfirmed.
+
+1. Check the fork’s build and signing instructions for a physical phone with Developer Mode. Review its ChatGPT access requirements.
+2. Complete Phone control setup and the pairing checks before trying a test screen. A local VPN handles device access only.
+
+[Instructions](https://github.com/anandx/skydive-ios/blob/6470130451b2d5246e930a66ccf7bd1a53e8a254/README.md) · [Commit checked 2026-12-21](https://github.com/anandx/skydive-ios/commit/6470130451b2d5246e930a66ccf7bd1a53e8a254) · Apache-2.0
+
+</details>
 
 ## What does “Any model?” mean?
 
@@ -24,17 +259,17 @@ These 29 projects have individual setup notes on the [interactive shortlist](htt
 
 | GitHub project | Stars | Platforms | Any model? | Models and providers | Local inference |
 | --- | ---: | --- | --- | --- | --- |
-| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall#readme) | 27,103 | macOS, Windows, Linux | **Yes** | OpenAI, Claude, Gemini, OpenRouter, Ollama, LM Studio, vLLM | Yes |
-| [saadkamal/opensky](https://github.com/saadkamal/opensky#readme) | 5,041 | macOS, Windows, Linux | **Yes** | ChatGPT, Gemini Live, OpenAI Realtime, OpenRouter, Ollama, LM Studio, vLLM | Yes |
+| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall#readme) | 39,216 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, vLLM, OpenAI, Claude, Gemini, OpenRouter | Yes |
+| [saadkamal/opensky](https://github.com/saadkamal/opensky#readme) | 7,215 | macOS, Windows, Linux | **Yes** | Qwen3-VL, Ollama, LM Studio, ChatGPT, Gemini Live, OpenAI Realtime, OpenRouter, vLLM | Yes |
 | [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive#readme) | 3,980 | macOS | **Yes** | Claude, Gemini, OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio, vLLM | Yes |
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive#readme) | 2,454 | macOS, Windows, Linux | **Yes** | DeepSeek, Gemini Live, Claude, Ollama, OpenAI-compatible API | Yes |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive#readme) | 5,083 | macOS, Windows, Linux | **Yes** | Ollama, Whisper, DeepSeek, Gemini Live, Claude, OpenAI-compatible API | Yes |
 | [milind-soni/tiptour-macos](https://github.com/milind-soni/tiptour-macos#readme) | 776 | macOS | **Limited** | OpenAI Realtime, Gemini Live | Unknown |
-| [icodehq/icode-dive](https://github.com/icodehq/icode-dive#readme) | 558 | macOS, Windows, Linux | **Limited** | Qwen Omni, Gemini Live | Unknown |
-| [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive#readme) | 543 | macOS, Windows, Linux | **Yes** | Local LLM, OpenAI-compatible API | Yes |
+| [icodehq/icode-dive](https://github.com/icodehq/icode-dive#readme) | 600 | macOS, Windows, Linux | **Limited** | Qwen Omni Realtime, Gemini Live | No |
+| [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive#readme) | 570 | macOS, Windows, Linux | **Yes** | Ollama, Qwen, Hermes, Deixis, OpenAI-compatible API | Yes |
 | [Valen-Team/open-skydive](https://github.com/Valen-Team/open-skydive#readme) | 325 | macOS, Windows, Linux | **Yes** | Custom endpoint, Ollama, LM Studio | Yes |
 | [castor639/airglide](https://github.com/castor639/airglide#readme) | 208 | macOS | **Yes** | OpenAI-compatible API, local vision models | Yes |
 | [colonelpanic8/freefall](https://github.com/colonelpanic8/freefall#readme) | 194 | Windows, Linux, Android | **No** | OpenAI Skydive | No |
-| [web-casa/divemakeup](https://github.com/web-casa/divemakeup#readme) | 186 | macOS, Windows, Linux | **Yes** | Qwen Omni, Gemini Live, OpenAI, Doubao, Ollama, LM Studio | Yes |
+| [web-casa/divemakeup](https://github.com/web-casa/divemakeup#readme) | 1,322 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, llama-server, AMD Lemonade, Qwen Omni, Gemini Live, OpenAI | Yes |
 | [Steelman-Labs/open-skydive](https://github.com/Steelman-Labs/open-skydive#readme) | 173 | macOS | **Yes** | OpenAI Responses API, Dexter-1 | Unknown |
 | [zicojiao/opendive](https://github.com/zicojiao/opendive#readme) | 167 | macOS | **No** | Gemini Live | No |
 | [MiG-NJU/MiniSkydive](https://github.com/MiG-NJU/MiniSkydive#readme) | 158 | macOS | **Yes** | OpenAI-compatible vision API, OpenAI Realtime, Gemini Live | Unknown |
@@ -60,22 +295,22 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 
 | GitHub project | Stars | Platforms | Any model? | Models and providers | Local inference |
 | --- | ---: | --- | --- | --- | --- |
-| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall#readme) | 27,103 | macOS, Windows, Linux | **Yes** | OpenAI, Claude, Gemini, OpenRouter, Ollama, LM Studio, vLLM | Yes |
-| [saadkamal/opensky](https://github.com/saadkamal/opensky#readme) | 5,041 | macOS, Windows, Linux | **Yes** | ChatGPT, Gemini Live, OpenAI Realtime, OpenRouter, Ollama, LM Studio, vLLM | Yes |
+| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall#readme) | 39,216 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, vLLM, OpenAI, Claude, Gemini, OpenRouter | Yes |
+| [saadkamal/opensky](https://github.com/saadkamal/opensky#readme) | 7,215 | macOS, Windows, Linux | **Yes** | Qwen3-VL, Ollama, LM Studio, ChatGPT, Gemini Live, OpenAI Realtime, OpenRouter, vLLM | Yes |
 | [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive#readme) | 3,980 | macOS | **Yes** | Claude, Gemini, OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio, vLLM | Yes |
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive#readme) | 2,454 | macOS, Windows, Linux | **Yes** | DeepSeek, Gemini Live, Claude, Ollama, OpenAI-compatible API | Yes |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive#readme) | 5,083 | macOS, Windows, Linux | **Yes** | Ollama, Whisper, DeepSeek, Gemini Live, Claude, OpenAI-compatible API | Yes |
 | [milind-soni/tiptour-macos](https://github.com/milind-soni/tiptour-macos#readme) | 776 | macOS | **Limited** | OpenAI Realtime, Gemini Live | Unknown |
 | [molly554/whiteboard-ai-tutor](https://github.com/molly554/whiteboard-ai-tutor#readme) | 630 | Unknown | **Yes** | Configurable tutor model | Unknown |
-| [icodehq/icode-dive](https://github.com/icodehq/icode-dive#readme) | 558 | macOS, Windows, Linux | **Limited** | Qwen Omni, Gemini Live | Unknown |
-| [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive#readme) | 543 | macOS, Windows, Linux | **Yes** | Local LLM, OpenAI-compatible API | Yes |
+| [icodehq/icode-dive](https://github.com/icodehq/icode-dive#readme) | 600 | macOS, Windows, Linux | **Limited** | Qwen Omni Realtime, Gemini Live | No |
+| [EschatiaLabs/localdive](https://github.com/EschatiaLabs/localdive#readme) | 570 | macOS, Windows, Linux | **Yes** | Ollama, Qwen, Hermes, Deixis, OpenAI-compatible API | Yes |
 | [lynote-ai/ai-study-agent](https://github.com/lynote-ai/ai-study-agent#readme) | 378 | Unknown | **Yes** | OpenAI-compatible API | Unknown |
 | [Valen-Team/open-skydive](https://github.com/Valen-Team/open-skydive#readme) | 325 | macOS, Windows, Linux | **Yes** | Custom endpoint, Ollama, LM Studio | Yes |
 | [castor639/airglide](https://github.com/castor639/airglide#readme) | 208 | macOS | **Yes** | OpenAI-compatible API, local vision models | Yes |
 | [colonelpanic8/freefall](https://github.com/colonelpanic8/freefall#readme) | 194 | Windows, Linux, Android | **No** | OpenAI Skydive | No |
-| [web-casa/divemakeup](https://github.com/web-casa/divemakeup#readme) | 186 | macOS, Windows, Linux | **Yes** | Qwen Omni, Gemini Live, OpenAI, Doubao, Ollama, LM Studio | Yes |
+| [web-casa/divemakeup](https://github.com/web-casa/divemakeup#readme) | 1,322 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, llama-server, AMD Lemonade, Qwen Omni, Gemini Live, OpenAI | Yes |
 | [LambdaHumanoid/Awesome-skydive-robotics](https://github.com/LambdaHumanoid/Awesome-skydive-robotics#readme) | 178 | Unknown | **N/A** | Research or reference | N/A |
 | [Steelman-Labs/open-skydive](https://github.com/Steelman-Labs/open-skydive#readme) | 173 | macOS | **Yes** | OpenAI Responses API, Dexter-1 | Unknown |
-| [Samraaj/Pocketdive](https://github.com/Samraaj/Pocketdive#readme) | 169 | macOS | **No** | OpenAI Skydive | No |
+| [Samraaj/Pocketdive](https://github.com/Samraaj/Pocketdive#readme) | 226 | iOS, macOS | **No** | OpenAI Skydive | No |
 | [zicojiao/opendive](https://github.com/zicojiao/opendive#readme) | 167 | macOS | **No** | Gemini Live | No |
 | [howtomakeaname/dsh-cua-turbo](https://github.com/howtomakeaname/dsh-cua-turbo#readme) | 161 | macOS | **Limited** | DeepSeek Harness | Unknown |
 | [TKasperczyk/jarvis-arc](https://github.com/TKasperczyk/jarvis-arc#readme) | 161 | Windows | **N/A** | Firmware and research | N/A |
@@ -93,7 +328,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [zqkra/cloudglide](https://github.com/zqkra/cloudglide#readme) | 53 | macOS | **Limited** | Claude Code, Codex, OpenRouter, Claude, Gemini, ACP | Unknown |
 | [weishuyue/SkydiveKit](https://github.com/weishuyue/SkydiveKit#readme) | 49 | macOS, Windows | **Limited** | OpenAI, Gemini Live, DeepSeek | Unknown |
 | [PallavAg/skydive-mac-cli](https://github.com/PallavAg/skydive-mac-cli#readme) | 48 | macOS | **No** | OpenAI Skydive | No |
-| [sourabhsinha396/opendive](https://github.com/sourabhsinha396/opendive#readme) | 47 | macOS, Windows | **Yes** | OpenRouter, Ollama, Codex | Yes |
+| [sourabhsinha396/opendive](https://github.com/sourabhsinha396/opendive#readme) | 65 | macOS, Windows | **Yes** | Ollama, Qwen3-VL, OpenRouter, OpenAI, Codex | Yes |
 | [UllrAI/OpenSkydive](https://github.com/UllrAI/OpenSkydive#readme) | 47 | macOS | **Limited** | OpenRouter | Unknown |
 | [sahilmahendrakar/opendive](https://github.com/sahilmahendrakar/opendive#readme) | 44 | macOS | **Unknown** | Unknown | Yes |
 | [leezhuuuuu/Skydive-Research](https://github.com/leezhuuuuu/Skydive-Research#readme) | 37 | Unknown | **N/A** | Research or reference | N/A |
@@ -317,10 +552,18 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [wunianze666-netizen/curtain](https://github.com/wunianze666-netizen/curtain#readme) | 0 | macOS | **N/A** | Privacy utility | N/A |
 | [XM-71-HOPE/openskydive](https://github.com/XM-71-HOPE/openskydive#readme) | 0 | macOS, Windows, Linux | **Yes** | OpenAI-compatible API | Yes |
 | [zouravv/open-skydive](https://github.com/zouravv/open-skydive#readme) | 0 | Unknown | **Yes** | OpenAI-compatible API | Unknown |
+| [simular-ai/Agent-S](https://github.com/simular-ai/Agent-S#readme) | 13,278 | Windows, macOS | **Limited** | Ollama, OpenRouter, Claude Code, Codex | Yes |
+| [microsoft/UFO](https://github.com/microsoft/UFO#readme) | 10,242 | Windows | **Limited** | Ollama, OpenAI, Claude, Gemini, Qwen | Yes |
+| [JuanQuenga/skydive-ios](https://github.com/JuanQuenga/skydive-ios#readme) | 177 | iOS | **No** | OpenAI Skydive | No |
+| [PallavAg/mobile-dive](https://github.com/PallavAg/mobile-dive#readme) | 56 | iOS | **No** | OpenAI Skydive | No |
+| [DanielOu1208/stardive](https://github.com/DanielOu1208/stardive#readme) | 631 | iOS | **Limited** | OpenRouter, Soniox, Apple speech | No |
+| [notef-neighbor/musedive-iphone](https://github.com/notef-neighbor/musedive-iphone#readme) | 164 | iOS | **No** | Muse agent | No |
+| [HamedMP/scubadive](https://github.com/HamedMP/scubadive#readme) | 5 | iOS, macOS | **No** | OpenAI API | No |
+| [anandx/skydive-ios](https://github.com/anandx/skydive-ios#readme) | 83 | iOS | **No** | OpenAI Skydive | No |
 
 ## Sources and limitations
 
-The repository list, star counts and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot uses the December 2026 index. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes eight additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 

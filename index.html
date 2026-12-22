@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skydive alternatives | SkyIndex</title>
-<meta name="description" content="Search 257 Skydive alternatives and related projects. Compare compatible models, local inference, operating systems and GitHub repositories.">
+<meta name="description" content="Search 265 Skydive alternatives and related projects. Compare compatible models, local inference, operating systems and GitHub repositories.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="projects.js"></script>
@@ -31,23 +31,28 @@
 </div></section>
 <section class="wrap directory" aria-label="Project directory">
 <div class="bar">
-<div class="tabs"><button id="all" aria-pressed="true">All projects <b>257</b></button><button id="featured" aria-pressed="false">Shortlist <b>29</b></button></div>
+<div class="tabs"><button id="all" aria-pressed="true">All projects <b>265</b></button><button id="featured" aria-pressed="false">Shortlist <b>29</b></button><button id="setup" aria-pressed="false">Setup guides <b>16</b></button></div>
 <button id="csv" aria-label="Export CSV"><svg><use href="#download"/></svg> Export CSV</button>
 </div>
+<div class="quick"><strong>Run a local model</strong><a href="?list=setup&amp;platform=Windows&amp;local=Yes">Windows setup <span>→</span></a><a href="?local=Yes">All local options <span>→</span></a><a href="?list=setup&amp;platform=iOS">iPhone options <span>→</span></a></div>
 <div class="filters">
 <label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="Search projects, owners and models" placeholder="Search projects, owners, models…" id="query"><kbd>/</kbd></label>
-<label><select id="platform" aria-label="Platform"><option value="">Platform</option><option>macOS</option><option>Windows</option><option>Linux</option><option>Android</option></select><svg><use href="#down"/></svg></label>
+<label><select id="platform" aria-label="Platform"><option value="">Platform</option><option>macOS</option><option>Windows</option><option>Linux</option><option>Android</option><option value="iOS">iPhone (iOS)</option></select><svg><use href="#down"/></svg></label>
 <label><select id="support" aria-label="Any model support"><option value="">Any model?</option><option value="Yes">Model · Yes</option><option value="Limited">Model · Limited</option><option value="No">Model · No</option><option value="Unknown">Model · Unknown</option><option value="N/A">Model · N/A</option></select><svg><use href="#down"/></svg></label>
-<label><select id="local" aria-label="Local inference"><option value="">Local inference</option><option value="Yes">Local supported</option><option value="No">Cloud only</option><option value="Unknown">Local · Unknown</option><option value="N/A">Local · N/A</option></select><svg><use href="#down"/></svg></label>
+<label><select id="local" aria-label="Local inference"><option value="">Local inference</option><option value="Yes">Local supported</option><option value="No">Local · No</option><option value="Unknown">Local · Unknown</option><option value="N/A">Local · N/A</option></select><svg><use href="#down"/></svg></label>
 <label class="sort"><svg><use href="#sort"/></svg><select id="order" aria-label="Sort projects"><option value="stars">Most stars</option><option value="asc">Name A to Z</option><option value="desc">Name Z to A</option></select><svg><use href="#down"/></svg></label>
 </div>
+<section id="guided" hidden aria-label="Setup instructions">
+<div class="intro"><h2 id="guideHeading"></h2><p id="guideSummary"></p></div>
+</section>
 <div class="stats"><div><span id="results" aria-live="polite"></span><button hidden id="clear">Clear filters</button></div><span>Snapshot · Dec 2026</span></div>
+<div id="instructions" hidden></div>
 <div class="table">
 <table aria-label="Skydive project comparison">
-<thead><tr><th>Project</th><th>Stars</th><th>Platforms</th><th><button class="explain">Any model? <svg><use href="#info"/></svg></button></th><th>Models &amp; providers</th><th>Local</th><th aria-label="Details"></th></tr></thead>
+<thead><tr><th>Project</th><th>Stars</th><th>Platforms</th><th><button class="explain">Any model? <svg><use href="#info"/></svg></button></th><th>Models &amp; providers</th><th>Local model</th><th aria-label="Details"></th></tr></thead>
 <tbody id="rows"></tbody></table>
-<div id="empty" hidden><h2>No matching projects</h2><button id="reset">Reset filters</button></div>
 </div>
+<div id="empty" hidden><h2>No matching projects</h2><button id="reset">Reset filters</button></div>
 <noscript>For the full directory without JavaScript, see the <a href="https://github.com/0xtigerclaw/skydive-alternatives#readme">GitHub table</a>.</noscript>
 <button id="more">Show more</button>
 </section>
@@ -64,6 +69,6 @@
 <dt>N/A</dt><dd>Reference material or research without a selectable planner.</dd>
 </dl>
 <p><strong>Local</strong> means at least one planning or decision model can run locally. Audio, screenshots and other steps may still use cloud services. Check permissions before testing.</p>
-<p>The <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">source index</a> includes tools, clients and experiments. The shortlist covers its 29 detailed comparisons. Stars are a December 2026 snapshot. Labels reflect project documentation and have not been tested at runtime. Independent of OpenAI.</p>
+<p>The <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">source index</a> includes tools, clients and experiments. The shortlist covers its 29 detailed comparisons. The setup guides include additional iPhone and Windows projects. iOS includes Mac companions. A local model on another computer or in a remote service does not count as local to your phone. Guide metadata was checked on December 22, 2026. Other entries use the original December snapshot. A release tag does not verify an installer or confirm TestFlight availability. Labels reflect project documentation and have not been tested at runtime. Independent of OpenAI.</p>
 </dialog>
 </body></html>
