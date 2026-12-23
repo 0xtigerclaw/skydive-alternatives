@@ -46,6 +46,7 @@ const table=(items)=>[
   '| --- | ---: | --- | --- | --- | --- |',
   ...items.map(p=>'| ['+p.repo+'](https://github.com/'+p.repo+'#readme) | '+[p.stars.toLocaleString('en-US'),p.platforms.join(', ')||'Unknown','**'+p.any+'**',p.models||'Unknown',p.local].join(' | ')+' |')
 ].join('\n');
+const reviewed=projects.filter(p=>p.checked==='2026-12-23');
 const body=`# SkyIndex 🪂
 
 Compare **${projects.length} Skydive alternatives and related projects** by platform, model choice and local inference.
@@ -53,6 +54,14 @@ Compare **${projects.length} Skydive alternatives and related projects** by plat
 [**Browse the directory**](${site}) · [Bring your own model](${site}?support=Yes) · [Local inference](${site}?local=Yes) · [Full GitHub table](#full-index)
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
+
+## December 23 review
+
+These ${reviewed.length} projects were checked against their documentation. The local inference filter includes tools that run only part of a workflow locally.
+
+| Project | Local inference | What to know |
+| --- | --- | --- |
+${reviewed.map(p=>'| ['+p.name+'](https://github.com/'+p.repo+'#readme) | '+p.local+' | '+p.note+' |').join('\n')}
 
 ## Computer-Use Models
 
@@ -110,7 +119,7 @@ ${table(projects)}
 
 ## Sources and limitations
 
-The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes eight additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes ${projects.length-257} additional repositories. For the ${guides.length} guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 
@@ -124,7 +133,12 @@ console.log(projects.length+' projects, '+shortlist.length+' shortlisted.');
 // GitHub Pages caches each file independently. Refresh the asset URLs together
 // with the directory so a new HTML response cannot pick up stale filters.
 const html=readFileSync('index.html','utf8');
-const updated=html.replace(/((?:src|href)=")(app\.js|model-view\.js|models\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
+const counts={all:projects.length,featured:shortlist.length,setup:guides.length,models:models.length};
+const updated=html
+  .replace(/Search \d+ Skydive alternatives/, 'Search '+projects.length+' Skydive alternatives')
+  .replace(/(<button id="(all|featured|setup|models)"[^>]*>(?:(?!<\/button>).*?)<b>)\d+(?=<\/b>)/g,
+    (_,prefix,id)=>prefix+counts[id])
+  .replace(/((?:src|href)=")(app\.js|model-view\.js|models\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
   const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
   return prefix+file+'?v='+hash+'"';
 });

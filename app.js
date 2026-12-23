@@ -104,7 +104,8 @@ function row(p) {
   const models=p.models.split(', '),shown=models.slice(0,3).join(', ');
   const modelText=shown?safe(shown)+(models.length>3?' +'+(models.length-3):''):'Unknown';
   const note=p.note||'Model compatibility is unconfirmed. Check the repository for supported endpoints and setup requirements.';
-  const detail=p.guide?instructions(p):'<p>'+safe(note)+'</p><small>Language · '+safe(p.lang)+' &nbsp; / &nbsp; '+(p.featured?'Shortlist':'Full index')+'</small><a target="_blank" rel="noopener noreferrer" href="'+link+'#readme">'+safe(p.repo)+' ↗</a>';
+  const checked=p.checked?' &nbsp; / &nbsp; Docs checked '+safe(p.checked):'';
+  const detail=p.guide?instructions(p):'<p>'+safe(note)+'</p><small>Language · '+safe(p.lang)+' &nbsp; / &nbsp; '+(p.featured?'Shortlist':'Full index')+checked+'</small><a target="_blank" rel="noopener noreferrer" href="'+link+'#readme">'+safe(p.repo)+' ↗</a>';
   return '<tr class="item"><td><a class="project" href="'+link+'" target="_blank" rel="noopener noreferrer">'+tile(projects.indexOf(p))+'<span><strong>'+safe(p.name)+'</strong><small>'+owner+'</small></span></a></td>'+
     '<td><span class="stars">'+icon('star')+p.stars.toLocaleString('en-US')+'</span></td>'+
     '<td class="platforms" data-label="Platforms">'+(p.platforms.join(', ')||'Unknown')+'</td>'+

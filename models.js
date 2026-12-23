@@ -122,14 +122,23 @@ const computerModels = (() => {
      'Send a text prompt and a small tool schema to the local chat API. Begin with a harmless function that only returns a preview.',
      'Validate the selected function and its arguments. The host application must provide the tools and any approval step.'],
     {'Model':hf+'google/functiongemma-270m-it','Ollama':'https://ollama.com/library/functiongemma:270m','Google guide':'https://ai.google.dev/gemma/docs/functiongemma'});
+  add('echo-vision-1','Echo Vision 1','Grounding','Local','GGUF · Q8_0 to IQ4_XS',
+    'Echo recommends 12 GB or more of VRAM for Q8_0, or 8–11 GB for its lighter IQ4_XS option.',
+    ['llama.cpp'],['Echo'],
+    'Locates controls on Windows screenshots. Echo can send text and screenshots to a separate cloud planner even when this step runs locally.',
+    'On 72 Windows 11 targets, the authors report 56 hits in one pass and 60 with zoom for Q8_0. This measures click placement only.',
+    ['Choose Q8_0 with the F16 vision projector or IQ4_XS with the Q8_0 projector. Download both files in your chosen pair from the model card.',
+     'Load the weights and matching projector in a multimodal llama.cpp build. Use the click prompt from the model card on a sample screenshot.',
+     'Check the predicted point against the target before connecting the model to any mouse controls.'],
+    {'Model card':hf+'deegoo/echo-vision-1','Echo':gh+'deegolol/echo'});
   add('gemini-live','Gemini Live','Realtime voice','Hosted','API','No downloadable local weights. Requires network access and a provider account.',
-    ['Google API'],['iCode Dive','Opensky'],
+    ['Google API'],['iCode Dive','Opensky','Oxidive','Fast urPal'],
     'A hosted option for realtime voice and screen sessions. The selected client sends audio and may send window frames to the service.',
     'Realtime latency and voice interaction differ from static screenshot grounding.',
     ['Use the project’s supported Gemini Live model in a Google AI Studio project. Check availability and account limits.',
      'Select Gemini Live in iCode Dive onboarding or Opensky connection settings. Configure credentials in the app, never in a shared URL.',
      'Choose an empty test window and verify the microphone and screen scope before starting a session.'],
-    {'iCode Dive':gh+'icodehq/icode-dive','Opensky':gh+'saadkamal/opensky','Service':'https://ai.google.dev/gemini-api/docs/live'});
+    {'iCode Dive':gh+'icodehq/icode-dive','Opensky':gh+'saadkamal/opensky','Oxidive':gh+'nhtera/oxidive','Fast urPal':gh+'Sh1fuIs/urPal','Service':'https://ai.google.dev/gemini-api/docs/live'});
   return data;
 })();
 if(typeof module!=='undefined')module.exports=computerModels;

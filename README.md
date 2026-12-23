@@ -1,14 +1,33 @@
 # SkyIndex 🪂
 
-Compare **265 Skydive alternatives and related projects** by platform, model choice and local inference.
+Compare **273 Skydive alternatives and related projects** by platform, model choice and local inference.
 
 [**Browse the directory**](https://0xtigerclaw.github.io/skydive-alternatives/) · [Bring your own model](https://0xtigerclaw.github.io/skydive-alternatives/?support=Yes) · [Local inference](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes) · [Full GitHub table](#full-index)
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
 
+## December 23 review
+
+These 12 projects were checked against their documentation. The local inference filter includes tools that run only part of a workflow locally.
+
+| Project | Local inference | What to know |
+| --- | --- | --- |
+| [SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | Yes | The macOS menu bar app connects the official Skydive client to a custom agent server. The included demo server supports local endpoints. Its offline simulation uses fixed responses. |
+| [Fast urPal](https://github.com/Sh1fuIs/urPal#readme) | No | Two Gemini Live sessions can compare websites side by side on Windows. Each session uses the Google API quota for your key. |
+| [Linger-Skydive](https://github.com/simplexai-labs/linger-skydive#readme) | Yes | The standalone macOS plugin can use a local vision server. The project still describes one-click integration with Linger Desktop as planned. |
+| [Jonathan](https://github.com/SiddharthDevmurari/Jonathan#readme) | Yes | Windows voice control in English, Hindi and Hinglish. Only planning can run through Ollama, after a qualification test. Jonathan falls back to Gemini if the local planner fails. |
+| [Echo](https://github.com/deegolol/echo#readme) | Yes | On Windows 11, Echo Vision 1 locates controls locally. With a hosted planner, screenshots and text go to the provider. The experimental Qwen4 option handles both planning and clicks locally. |
+| [FlashCUA](https://github.com/Pranjal2041/FlashCUA#readme) | Unknown | Research clients for macOS and Linux. The local demo uses scripted replies. The live guide uses paid Modal GPUs and saves screenshots and prompts by default. Check licensing before reuse. |
+| [Kalino](https://github.com/anycua/kalino#readme) | Yes | Version 0.2.0 covers Apple silicon, Linux X11 and Windows x64. Speech recognition runs locally. Hosted models receive screenshots and transcribed commands. |
+| [Ironpet](https://github.com/irtazahashmi/ironpet#readme) | Unknown | Coding agent companion for monitoring sessions and reviewing approvals. The iPhone and Apple Watch apps pair with a Mac. Local voice and memory do not establish local planning. |
+| [Superdive](https://github.com/Siim/superdive#readme) | Yes | For Apple silicon on macOS 26 or later. MLX or Ollama can make local screen decisions. Longer tasks use a separate planning agent. Supports English and Estonian. |
+| [RoomKit OSKV](https://github.com/roomkit-live/roomkit-oskv#readme) | Yes | The source build accepts a loopback server with vision, streaming and tool support. Speech recognition runs locally. Hosted providers receive screen images and context. Windows support is in preview. |
+| [Oxidive](https://github.com/nhtera/oxidive#readme) | Yes | Uses macOS Accessibility to find controls. Gemini Live is the default planner. Choose a local endpoint for planning and check the separate voice and MCP settings. |
+| [Updraft](https://github.com/supunsandeepa97/updraft#readme) | No | Windows 10 and 11 tray app with Dry-run, Guide and Drive modes. The project describes its executable as unsigned. Screen images, audio and text go to Google’s Gemini API. |
+
 ## Computer-Use Models
 
-[Explore 17 model entries](https://0xtigerclaw.github.io/skydive-alternatives/?list=models) · [Local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&mode=Local) · [All local-capable projects](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes)
+[Explore 18 model entries](https://0xtigerclaw.github.io/skydive-alternatives/?list=models) · [Local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&mode=Local) · [All local-capable projects](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes)
 
 Each model links to setup instructions and primary sources. Local refers to the listed role. Conditional entries require an extra checkpoint or a compatible runtime. A custom integration requires your own adapter. A model that points at a button still needs a separate agent to manage the task.
 
@@ -30,7 +49,8 @@ Each model links to setup instructions and primary sources. Local refers to the 
 | [ShowUI 2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=showui) | Grounding | Yes | Transformers, PyTorch | Custom integration |
 | [Gemma 4 12B Browser Agent Run 14](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=run14) | Browser actions | Conditional | Transformers, PEFT | Custom integration |
 | [FunctionGemma 270M](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=functiongemma) | Tool routing | Yes | Ollama, Transformers | Custom integration |
-| [Gemini Live](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=gemini-live) | Realtime voice | No | Google API | iCode Dive, Opensky |
+| [Echo Vision 1](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=echo-vision-1) | Grounding | Yes | llama.cpp | Echo |
+| [Gemini Live](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=gemini-live) | Realtime voice | No | Google API | iCode Dive, Opensky, Oxidive, Fast urPal |
 
 ## Windows local setup
 
@@ -312,7 +332,7 @@ These 29 projects have individual setup notes on the [interactive shortlist](htt
 | [Rikinshah787/open-skydive](https://github.com/Rikinshah787/open-skydive#readme) | 34 | macOS | **Yes** | Ollama, Claude, Gemini Live, OpenAI Realtime, OpenRouter | Yes |
 | [Nexting-ai/open-skydive](https://github.com/Nexting-ai/open-skydive#readme) | 23 | macOS | **Limited** | Codex, Claude Code, MCP, ACP | Yes |
 | [starixs/SeedDive](https://github.com/starixs/SeedDive#readme) | 22 | macOS, Windows, Linux | **No** | Starixs service | No |
-| [OpenGCUA/SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | 18 | macOS | **Yes** | Custom server, OpenAI, Claude, Gemini, DeepSeek, Ollama, LM Studio, vLLM | Yes |
+| [OpenGCUA/SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | 20 | macOS | **Yes** | Custom server, Ollama, LM Studio, vLLM, OpenAI, Claude, Gemini, DeepSeek, OpenRouter, DashScope | Yes |
 | [the-ternellius/OpenPeeP](https://github.com/the-ternellius/OpenPeeP#readme) | 11 | macOS | **Limited** | Claude, OpenAI, Cerebras, DeepSeek, Ollama | Yes |
 
 ## Full index
@@ -374,7 +394,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [thekaifansari01/Jarvis-OS-Agent](https://github.com/thekaifansari01/Jarvis-OS-Agent#readme) | 20 | Windows | **Yes** | OpenAI-compatible API | Yes |
 | [Roboparty/skydive-RUA](https://github.com/Roboparty/skydive-RUA#readme) | 19 | Unknown | **Yes** | OpenAI-compatible API | Unknown |
 | [mikilezen/arsidesk](https://github.com/mikilezen/arsidesk#readme) | 18 | Windows | **Limited** | OpenAI, Gemini | Unknown |
-| [OpenGCUA/SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | 18 | macOS | **Yes** | Custom server, OpenAI, Claude, Gemini, DeepSeek, Ollama, LM Studio, vLLM | Yes |
+| [OpenGCUA/SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | 20 | macOS | **Yes** | Custom server, Ollama, LM Studio, vLLM, OpenAI, Claude, Gemini, DeepSeek, OpenRouter, DashScope | Yes |
 | [619lyz/skydive-in-robotics](https://github.com/619lyz/skydive-in-robotics#readme) | 16 | Unknown | **N/A** | Research or reference | N/A |
 | [PansaLegrand/open-source-skydive](https://github.com/PansaLegrand/open-source-skydive#readme) | 16 | macOS, Windows | **Unknown** | Gemini Live (experimental) | Unknown |
 | [byte271/BlinkDive](https://github.com/byte271/BlinkDive#readme) | 16 | macOS | **Yes** | OpenAI, Claude, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio, custom JSON | Yes |
@@ -383,7 +403,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [itcharge/SayDo](https://github.com/itcharge/SayDo#readme) | 14 | macOS | **Yes** | OpenAI-compatible API | Unknown |
 | [pesach/Parachuting](https://github.com/pesach/Parachuting#readme) | 13 | Windows | **Yes** | OpenAI, Claude, Gemini, OpenRouter, Ollama, vLLM | Yes |
 | [Wanli-Lee/awesome-skydive](https://github.com/Wanli-Lee/awesome-skydive#readme) | 13 | Unknown | **N/A** | Research or reference | N/A |
-| [Sh1fuIs/urPal](https://github.com/Sh1fuIs/urPal#readme) | 12 | Windows | **No** | Gemini Live | No |
+| [Sh1fuIs/urPal](https://github.com/Sh1fuIs/urPal#readme) | 19 | Windows | **No** | Gemini Live | No |
 | [terencela/spacedive](https://github.com/terencela/spacedive#readme) | 12 | macOS | **Yes** | Model choice advertised | Yes |
 | [47thtechcorner/RayCodes_Freefall_Agent](https://github.com/47thtechcorner/RayCodes_Freefall_Agent#readme) | 11 | Windows | **Unknown** | Ollama | Yes |
 | [the-ternellius/OpenPeeP](https://github.com/the-ternellius/OpenPeeP#readme) | 11 | macOS | **Limited** | Claude, OpenAI, Cerebras, DeepSeek, Ollama | Yes |
@@ -396,7 +416,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [bdjben/Skydive-Speech](https://github.com/bdjben/Skydive-Speech#readme) | 8 | macOS | **N/A** | Speech output companion | N/A |
 | [getyak/tapacross](https://github.com/getyak/tapacross#readme) | 8 | macOS | **Unknown** | Codex | Unknown |
 | [huangciallo67-dotcom/freefall-windows](https://github.com/huangciallo67-dotcom/freefall-windows#readme) | 8 | Windows | **Yes** | OpenAI-compatible API | Yes |
-| [simplexai-labs/linger-skydive](https://github.com/simplexai-labs/linger-skydive#readme) | 8 | macOS | **Yes** | OpenAI-compatible API | Unknown |
+| [simplexai-labs/linger-skydive](https://github.com/simplexai-labs/linger-skydive#readme) | 72 | macOS | **Yes** | Qwen4-35B-A3B, OpenAI-compatible VLMs, Anthropic, Gemini, Codex CLI | Yes |
 | [hasanyahsitr/opendive](https://github.com/hasanyahsitr/opendive#readme) | 7 | Windows, macOS | **Limited** | OpenAI, Claude, Gemini, Ollama | Yes |
 | [okyssta/opendive](https://github.com/okyssta/opendive#readme) | 7 | macOS, Windows, Linux | **Yes** | Model choice advertised | Yes |
 | [StarLight1212/open-skydive-mobile](https://github.com/StarLight1212/open-skydive-mobile#readme) | 7 | Android | **Unknown** | Unknown | Unknown |
@@ -518,7 +538,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [rriyansh/skydive-macagent](https://github.com/rriyansh/skydive-macagent#readme) | 1 | macOS | **Unknown** | Ollama | Yes |
 | [shahan27348/saydo](https://github.com/shahan27348/saydo#readme) | 1 | Unknown | **Yes** | Model choice advertised | Yes |
 | [shihabalratul/swoopr](https://github.com/shihabalratul/swoopr#readme) | 1 | Linux | **Yes** | Model choice advertised | Yes |
-| [SiddharthDevmurari/Jonathan](https://github.com/SiddharthDevmurari/Jonathan#readme) | 1 | Windows | **Limited** | Gemini, Claude, OpenAI, OpenRouter, Ollama | Yes |
+| [SiddharthDevmurari/Jonathan](https://github.com/SiddharthDevmurari/Jonathan#readme) | 3 | Windows | **Limited** | Gemini, Claude, OpenAI, OpenRouter, Ollama | Yes |
 | [skydive-ai/skydive-ai-free-desktop](https://github.com/skydive-ai/skydive-ai-free-desktop#readme) | 1 | Windows | **Unknown** | Unknown | Unknown |
 | [somsagar07/open-dive](https://github.com/somsagar07/open-dive#readme) | 1 | Unknown | **Limited** | Ollama, Transformers | Yes |
 | [stephenprasetyachrismawan/open-dive](https://github.com/stephenprasetyachrismawan/open-dive#readme) | 1 | Windows | **Yes** | Model choice advertised | Yes |
@@ -585,11 +605,19 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [DanielOu1208/stardive](https://github.com/DanielOu1208/stardive#readme) | 631 | iOS | **Limited** | OpenRouter, Soniox, Apple speech | No |
 | [notef-neighbor/musedive-iphone](https://github.com/notef-neighbor/musedive-iphone#readme) | 164 | iOS | **No** | Muse agent | No |
 | [HamedMP/scubadive](https://github.com/HamedMP/scubadive#readme) | 5 | iOS, macOS | **No** | OpenAI API | No |
+| [deegolol/echo](https://github.com/deegolol/echo#readme) | 155 | Windows | **Limited** | Echo Vision 1, Qwen4-35B-A3B, Claude, OpenAI, DeepSeek | Yes |
+| [Pranjal2041/FlashCUA](https://github.com/Pranjal2041/FlashCUA#readme) | 210 | macOS, Linux | **Limited** | Qwen4-35B-A3B, Inkling 2 Small, DeepSeek-V4.1-Flash, Muse Glimmer 1.5 30B, vLLM | Unknown |
+| [anycua/kalino](https://github.com/anycua/kalino#readme) | 2 | macOS, Linux, Windows | **Yes** | Qwen4-35B-A3B, ChatGPT, Claude, DeepSeek, Gemini, Self-hosted server | Yes |
+| [irtazahashmi/ironpet](https://github.com/irtazahashmi/ironpet#readme) | 16 | macOS, Windows, Linux, iOS | **Limited** | Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Pi | Unknown |
+| [Siim/superdive](https://github.com/Siim/superdive#readme) | 1 | macOS | **Limited** | Claude Code, Codex, Antigravity, Jev, Groq, MLX, Ollama | Yes |
+| [roomkit-live/roomkit-oskv](https://github.com/roomkit-live/roomkit-oskv#readme) | 1 | macOS, Linux, Windows | **Yes** | OpenAI, Claude, Gemini, OpenRouter, OpenAI-compatible servers | Yes |
+| [nhtera/oxidive](https://github.com/nhtera/oxidive#readme) | 1 | macOS | **Yes** | Gemini Live, Ollama, LM Studio, OpenAI-compatible API, Claude Code, Codex | Yes |
+| [supunsandeepa97/updraft](https://github.com/supunsandeepa97/updraft#readme) | 0 | Windows | **No** | Gemini | No |
 | [anandx/skydive-ios](https://github.com/anandx/skydive-ios#readme) | 83 | iOS | **No** | OpenAI Skydive | No |
 
 ## Sources and limitations
 
-The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes eight additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 16 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 
