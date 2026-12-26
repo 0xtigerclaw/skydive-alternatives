@@ -55,6 +55,8 @@ Compare **${projects.length} Skydive alternatives and related projects** by plat
 
 Search by repository, owner or model. Expand a row on the site for compatibility notes. Export the filtered results as CSV or share the filtered URL.
 
+[**SkyBench results**](https://0xtigerclaw.github.io/skybench/) compare ten agent and model combinations on the same five fictional job applications. See accuracy, time and cost per correct form, or [run the benchmark yourself](https://github.com/0xtigerclaw/skybench#test-your-own-agent).
+
 ## December 23 review
 
 These ${reviewed.length} projects were checked against their documentation. The local inference filter includes tools that run only part of a workflow locally.
