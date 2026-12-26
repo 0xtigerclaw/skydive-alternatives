@@ -7,11 +7,13 @@
 <meta name="description" content="Search 273 Skydive alternatives and related projects. Compare compatible models, local inference, operating systems and GitHub repositories.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=ff9df6b360ad">
+<link rel="stylesheet" href="analytics.css?v=3a391888c2ce">
+<script defer src="analytics.js?v=3f6b61122303"></script>
 <script defer src="projects.js?v=157585bb3335"></script>
 <script defer src="filters.js?v=efa537dc1183"></script>
 <script defer src="models.js?v=b6556069e4cc"></script>
 <script defer src="model-view.js?v=02d82b77780a"></script>
-<script defer src="app.js?v=d5e520b451f3"></script>
+<script defer src="app.js?v=60dcfbe4229f"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -26,7 +28,7 @@
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </svg>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="31" height="31" alt="">SkyIndex</a>
-<nav><a class="bench" href="https://0xtigerclaw.github.io/skybench/" aria-label="SkyBench results">SkyBench<span> results</span></a><button id="guide">About the data</button><a class="repo" href="https://github.com/0xtigerclaw/skydive-alternatives"><svg><use href="#github"/></svg> GitHub <svg><use href="#arrow"/></svg></a></nav></header>
+<nav><a class="bench" data-analytics="skybench_click" href="https://0xtigerclaw.github.io/skybench/" aria-label="SkyBench results">SkyBench<span> results</span></a><button id="guide">About the data</button><a class="repo" data-analytics="github_click" href="https://github.com/0xtigerclaw/skydive-alternatives"><svg><use href="#github"/></svg> GitHub <svg><use href="#arrow"/></svg></a></nav></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>Skydive alternatives<span>.</span></h1>
@@ -35,7 +37,7 @@
 <section class="wrap directory" aria-label="Project directory">
 <div class="bar">
 <div class="tabs"><button id="all" aria-pressed="true"><span class="long">All projects</span><span class="short">Projects</span> <b>273</b></button><button id="featured" aria-pressed="false">Shortlist <b>29</b></button><button id="setup" aria-pressed="false"><span class="long">Setup guides</span><span class="short">Guides</span> <b>16</b></button><button id="models" aria-pressed="false" aria-label="Computer-Use Models"><span class="long">Computer-Use Models</span><span class="short">Models</span><b>18</b></button></div>
-<button id="csv" aria-label="Export CSV"><svg><use href="#download"/></svg> Export CSV</button>
+<button id="csv" data-analytics="csv_download" aria-label="Export CSV"><svg><use href="#download"/></svg> Export CSV</button>
 </div>
 <section id="modelPanel" hidden aria-label="Computer-Use Models">
 <div class="modelHeading"><div><h2>Computer-Use Models</h2><p>Compare local runtimes, hardware needs and documented agent integrations.</p></div><button id="localModels" aria-pressed="false">Local models only</button></div>
@@ -77,7 +79,11 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><span>Based on <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">Awesome Skydive Alternatives ↗</a></span><button class="explain">How we label model support</button></footer>
+<footer class="wrap"><span>Based on <a href="https://github.com/manuelpaulo/awesome-skydive-alternatives">Awesome Skydive Alternatives ↗</a></span><button class="explain">How we label model support</button><button type="button" id="analytics-settings" hidden>Analytics preferences</button></footer>
+<aside id="analytics-choice" aria-label="Analytics preferences" hidden>
+<p>Allow Google Analytics cookies to measure visits, traffic sources and link clicks? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn more</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
 <dialog aria-labelledby="guideTitle"><form method="dialog"><button aria-label="Close" autofocus>×</button></form>
 <h2 id="guideTitle">How to read SkyIndex</h2>
 <p><strong>Computer-Use Models</strong> lists model releases, variants and a hosted comparison. Local means the listed role can run on your machine. Conditional means you need extra components or runtime support. A named agent has a documented pairing. Custom integration means you must supply the connection yourself.</p>
