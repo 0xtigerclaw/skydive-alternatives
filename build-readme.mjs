@@ -141,7 +141,7 @@ const updated=html
   .replace(/Search \d+ Skydive alternatives/, 'Search '+projects.length+' Skydive alternatives')
   .replace(/(<button id="(all|featured|setup|models)"[^>]*>(?:(?!<\/button>).*?)<b>)\d+(?=<\/b>)/g,
     (_,prefix,id)=>prefix+counts[id])
-  .replace(/((?:src|href)=")(analytics\.js|analytics\.css|app\.js|model-view\.js|models\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
+  .replace(/((?:src|href)=")(sponsor\.js|sponsor\.css|analytics\.js|analytics\.css|app\.js|model-view\.js|models\.js|projects\.js|filters\.js|style\.css)(?:\?v=[a-f0-9]+)?"/g,(_,prefix,file)=>{
   const hash=createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
   return prefix+file+'?v='+hash+'"';
 });
