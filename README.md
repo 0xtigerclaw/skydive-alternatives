@@ -1,6 +1,6 @@
 # SkyIndex 🪂
 
-Compare **274 Skydive alternatives and related projects** by platform, model choice and local inference.
+Compare **275 Skydive alternatives and related projects** by platform, model choice and local inference.
 
 [**Browse the directory**](https://0xtigerclaw.github.io/skydive-alternatives/) · [Bring your own model](https://0xtigerclaw.github.io/skydive-alternatives/?support=Yes) · [Local inference](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes) · [Full GitHub table](#full-index)
 
@@ -303,7 +303,7 @@ This fork of skydive-ios shares screen and audio with OpenAI. Public TestFlight 
 
 ## Shortlist
 
-These 29 projects have individual setup notes on the [interactive shortlist](https://0xtigerclaw.github.io/skydive-alternatives/?list=short). Check the owner when two projects share a name.
+These 30 projects have individual setup notes on the [interactive shortlist](https://0xtigerclaw.github.io/skydive-alternatives/?list=short). Check the owner when two projects share a name.
 
 | GitHub project | Stars | Platforms | Any model? | Models and providers | Local inference |
 | --- | ---: | --- | --- | --- | --- |
@@ -336,6 +336,7 @@ These 29 projects have individual setup notes on the [interactive shortlist](htt
 | [starixs/SeedDive](https://github.com/starixs/SeedDive#readme) | 22 | macOS, Windows, Linux | **No** | Starixs service | No |
 | [OpenGCUA/SkyBridge](https://github.com/OpenGCUA/SkyBridge#readme) | 20 | macOS | **Yes** | Custom server, Ollama, LM Studio, vLLM, OpenAI, Claude, Gemini, DeepSeek, OpenRouter, DashScope | Yes |
 | [the-ternellius/OpenPeeP](https://github.com/the-ternellius/OpenPeeP#readme) | 11 | macOS | **Limited** | Claude, OpenAI, Cerebras, DeepSeek, Ollama | Yes |
+| [promptadvisers/hover](https://github.com/promptadvisers/hover#readme) | 180 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, Gemini, OpenAI, Anthropic, OpenAI-compatible API, Codex, Claude Code | Yes |
 
 ## Full index
 
@@ -617,10 +618,11 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [supunsandeepa97/updraft](https://github.com/supunsandeepa97/updraft#readme) | 0 | Windows | **No** | Gemini | No |
 | [anandx/skydive-ios](https://github.com/anandx/skydive-ios#readme) | 83 | iOS | **No** | OpenAI Skydive | No |
 | [raystepai/raystep-driver](https://github.com/raystepai/raystep-driver#readme) | 1 | macOS | **N/A** | MCP server | N/A |
+| [promptadvisers/hover](https://github.com/promptadvisers/hover#readme) | 180 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, Gemini, OpenAI, Anthropic, OpenAI-compatible API, Codex, Claude Code | Yes |
 
 ## Sources and limitations
 
-The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 17 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 18 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 

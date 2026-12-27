@@ -54,6 +54,10 @@ assert.equal(search({query:'FlashCUA',local:'Yes'}).length,0);
 assert.equal(search({query:'ironpet',platform:'iOS',local:'Yes'}).length,0);
 assert.ok(search({query:'Ollama opensky',platform:'Windows',local:'Yes'}).every(p=>p.repo.toLowerCase().includes('opensky')));
 assert.deepEqual(ids(search({view:'setup',platform:'Windows',local:'No'})),['icodehq/icode-dive']);
+assert.deepEqual(ids(search({view:'featured',query:'Hover',local:'Yes',support:'Yes'})),['promptadvisers/hover']);
+assert.deepEqual(ids(search({query:'Raystep Driver',platform:'macOS',support:'N/A',local:'N/A'})),['raystepai/raystep-driver']);
+assert.equal(search({view:'featured',query:'Raystep Driver'}).length,0);
+assert.deepEqual(ids(search({query:'Oxidive',platform:'macOS'})),['nhtera/oxidive']);
 for(const p of projects)assert.ok(search({query:p.repo}).includes(p),p.repo);
 console.log('Passed',checked,'filter and sort combinations,',projects.length,'repository searches and targeted search checks.');
 
