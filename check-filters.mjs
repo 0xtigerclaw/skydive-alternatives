@@ -51,6 +51,7 @@ assert.ok(search({query:'lmstudio'}).some(p=>p.repo==='saadkamal/opensky'));
 assert.ok(search({query:'echo vision 1',platform:'Windows',local:'Yes'}).some(p=>p.repo==='deegolol/echo'));
 assert.ok(search({query:'linger-skydive',platform:'macOS',local:'Yes'}).some(p=>p.repo==='simplexai-labs/linger-skydive'));
 assert.equal(search({query:'FlashCUA',local:'Yes'}).length,0);
+assert.deepEqual(ids(search({query:'SkyCUA',platform:'Linux',support:'Limited',local:'Yes'})),['Accio-org/SkyCUA']);
 assert.equal(search({query:'ironpet',platform:'iOS',local:'Yes'}).length,0);
 assert.ok(search({query:'Ollama opensky',platform:'Windows',local:'Yes'}).every(p=>p.repo.toLowerCase().includes('opensky')));
 assert.deepEqual(ids(search({view:'setup',platform:'Windows',local:'No'})),['icodehq/icode-dive']);
@@ -72,6 +73,7 @@ for(const model of models){
 }
 assert.ok(models.find(m=>m.id==='dexter').agents.includes('Freefall'));
 assert.ok(models.find(m=>m.id==='echo-vision-1').agents.includes('Echo'));
+assert.ok(models.find(m=>m.id==='skycua-27b'&&m.mode==='Local').agents.includes('SkyCUA'));
 assert.equal(models.find(m=>m.id==='deskforge').agents.length,0);
 assert.equal(models.find(m=>m.id==='deskforge-gguf').mode,'Conditional');
 console.log('Checked metadata and source links for',models.length,'models.');

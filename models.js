@@ -8,6 +8,14 @@ const computerModels = (() => {
   function add(id,name,role,mode,size,memory,runtimes,agents,description,score,steps,links){
     data.push({id,name,role,mode,size,memory,runtimes,agents,description,score,steps,links});
   }
+  add('skycua-27b','SkyCUA-27B','Desktop actions','Local','27B','The vLLM setup requires Linux x86-64 and a CUDA build toolchain. Accio does not specify a minimum GPU memory size in the quick start.',
+    ['vLLM','Transformers'],['SkyCUA'],
+    'SkyCUA uses one model for quick actions and longer planning. It reads a screenshot and returns a proposed action. Your app executes the action and sends back the next screenshot.',
+    'Accio reports 65.62% on OSWorld-50 with SkyCUA-27B, compared with 57.62% for the base Qwen3.8-27B model.',
+    ['Clone the SkyCUA repository. From its root, create a Python 3.12 environment and install the vLLM dependencies.\n`uv venv --python 3.12`\n`source .venv/bin/activate`\n`uv pip install -r requirements-vllm.txt`',
+     'Download the complete SkyCUA-27B checkpoint from Hugging Face. Point the server at the downloaded directory.\n`skycua-serve --model /path/to/SkyCUA-27B --backend vllm`',
+     'When `http://127.0.0.1:8000/readyz` reports ready, activate the same environment in a second terminal. Test with a sample screenshot and inspect the proposed action before connecting an executor.\n`python examples/predict.py screen.png "Open the formatting menu"`'],
+    {'Model weights':hf+'Accio-Lab/SkyCUA-27B','Setup and evaluations':gh+'Accio-org/SkyCUA'});
   add('deskforge','DeskForge-Gemma4-E4B','Grounding','Local','E4B','No published RAM minimum. Size the accelerator for the full checkpoint, image tokens and context.',
     ['vLLM','Transformers'],[],
     'Turns a screenshot and one instruction into a proposed PyAutoGUI action. The paper pairs it with a Qwen3.6-27B planner. Other agents need an adapter for its action format.',
