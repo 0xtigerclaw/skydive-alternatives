@@ -1,6 +1,6 @@
 # SkyIndex 🪂
 
-Compare **278 Skydive alternatives and related projects** by platform, model choice and local inference.
+Compare **279 Skydive alternatives and related projects** by platform, model choice and local inference.
 
 [**Browse the directory**](https://0xtigerclaw.github.io/skydive-alternatives/) · [Bring your own model](https://0xtigerclaw.github.io/skydive-alternatives/?support=Yes) · [Local inference](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes) · [Full GitHub table](#full-index)
 
@@ -624,10 +624,11 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [SiluPanda/deskmage](https://github.com/SiluPanda/deskmage#readme) | 0 | macOS, Windows, Linux | **Yes** | Gemma 4 E2B with its own adapter, Ollama, OpenAI-compatible API, Claude, OpenAI, Gemini | Yes |
 | [Accio-org/SkyCUA](https://github.com/Accio-org/SkyCUA#readme) | 442 | Linux | **Limited** | SkyCUA-27B (Qwen3.8-27B), vLLM, Transformers | Yes |
 | [xyrod6/atlas](https://github.com/xyrod6/atlas#readme) | 0 | macOS | **Yes** | Sleight-2B, Claude Code, Codex, OpenAI, Anthropic, OpenRouter, OpenAI-compatible API, LM Studio, Ollama, llama.cpp | Yes |
+| [SSS-Sunshine/QwenDive](https://github.com/SSS-Sunshine/QwenDive#readme) | 471 | Windows, Linux, macOS, Android | **Yes** | Qwen4-35B-A3B-FP8, vLLM, OpenAI-compatible vision APIs, DashScope, MLX, LM Studio | Yes |
 
 ## Sources and limitations
 
-The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 21 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 22 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 
