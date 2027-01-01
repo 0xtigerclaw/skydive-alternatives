@@ -8,6 +8,14 @@ const computerModels = (() => {
   function add(id,name,role,mode,size,memory,runtimes,agents,description,score,steps,links){
     data.push({id,name,role,mode,size,memory,runtimes,agents,description,score,steps,links});
   }
+  add('sleight-2b','Sleight-2B','Desktop actions','Local','2B','Atlas requires macOS 15 or later on Apple silicon. Allow about 4 GB of disk space for the speech and action models, plus space for the build.',
+    ['MLX','Transformers'],['Atlas'],
+    'Atlas runs Sleight-2B on the Mac with MLX. It chooses the next action from a list of controls and can defer to a larger planner. The standalone model also supports Transformers.',
+    'Atlas completed 3 of 3 SkyBench drafts in a median of 37.06 seconds, including the spoken prompt. The author reports that Claude Opus 5.6 chose every step. This run does not measure Sleight-2B alone.',
+    ['Follow the Atlas build guide on an Apple silicon Mac. Review the microphone, Accessibility and Screen Recording permissions during setup.',
+     'Download the speech model and Sleight-2B in Atlas. For local use, choose a vision model served on the same Mac or select no planner for simple commands.',
+     'Keep confirmations on. Hold Control + Option + Space, say “Open Notes” and release the keys. Check that the intended app opens.'],
+    {'Model card':hf+'xyrod6/Sleight-2B','MLX weights':hf+'xyrod6/Sleight-2B-MLX','Atlas setup':gh+'xyrod6/atlas#get-started','SkyBench run':'https://0xtigerclaw.github.io/skybench/pr-15-atlas-1.html'});
   add('skycua-27b','SkyCUA-27B','Desktop actions','Local','27B','The vLLM setup requires Linux x86-64 and a CUDA build toolchain. Accio does not specify a minimum GPU memory size in the quick start.',
     ['vLLM','Transformers'],['SkyCUA'],
     'SkyCUA uses one model for quick actions and longer planning. It reads a screenshot and returns a proposed action. Your app executes the action and sends back the next screenshot.',

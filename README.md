@@ -1,6 +1,6 @@
 # SkyIndex 🪂
 
-Compare **277 Skydive alternatives and related projects** by platform, model choice and local inference.
+Compare **278 Skydive alternatives and related projects** by platform, model choice and local inference.
 
 [**Browse the directory**](https://0xtigerclaw.github.io/skydive-alternatives/) · [Bring your own model](https://0xtigerclaw.github.io/skydive-alternatives/?support=Yes) · [Local inference](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes) · [Full GitHub table](#full-index)
 
@@ -29,12 +29,13 @@ These 12 projects were checked against their documentation. The local inference 
 
 ## Computer-Use Models
 
-[Explore 19 model entries](https://0xtigerclaw.github.io/skydive-alternatives/?list=models) · [Local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&mode=Local) · [All local-capable projects](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes)
+[Explore 20 model entries](https://0xtigerclaw.github.io/skydive-alternatives/?list=models) · [Local models](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&mode=Local) · [All local-capable projects](https://0xtigerclaw.github.io/skydive-alternatives/?local=Yes)
 
 Each model links to setup instructions and primary sources. Local refers to the listed role. Conditional entries require an extra checkpoint or a compatible runtime. A custom integration requires your own adapter. A model that points at a button still needs a separate agent to manage the task.
 
 | Model | Role | Runs locally | Runtime | Documented agent |
 | --- | --- | --- | --- | --- |
+| [Sleight-2B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=sleight-2b) | Desktop actions | Yes | MLX, Transformers | Atlas |
 | [SkyCUA-27B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=skycua-27b) | Desktop actions | Yes | vLLM, Transformers | SkyCUA |
 | [DeskForge-Gemma4-E4B](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deskforge) | Grounding | Yes | vLLM, Transformers | Custom integration |
 | [DeskForge-Gemma4-E4B GGUF](https://0xtigerclaw.github.io/skydive-alternatives/?list=models&model=deskforge-gguf) | Grounding | Conditional | llama.cpp | Custom integration |
@@ -622,10 +623,11 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [promptadvisers/hover](https://github.com/promptadvisers/hover#readme) | 180 | macOS, Windows, Linux | **Yes** | Ollama, LM Studio, Gemini, OpenAI, Anthropic, OpenAI-compatible API, Codex, Claude Code | Yes |
 | [SiluPanda/deskmage](https://github.com/SiluPanda/deskmage#readme) | 0 | macOS, Windows, Linux | **Yes** | Gemma 4 E2B with its own adapter, Ollama, OpenAI-compatible API, Claude, OpenAI, Gemini | Yes |
 | [Accio-org/SkyCUA](https://github.com/Accio-org/SkyCUA#readme) | 442 | Linux | **Limited** | SkyCUA-27B (Qwen3.8-27B), vLLM, Transformers | Yes |
+| [xyrod6/atlas](https://github.com/xyrod6/atlas#readme) | 0 | macOS | **Yes** | Sleight-2B, Claude Code, Codex, OpenAI, Anthropic, OpenRouter, OpenAI-compatible API, LM Studio, Ollama, llama.cpp | Yes |
 
 ## Sources and limitations
 
-The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 20 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
+The original 257 entries and initial comparisons come from [Manuel Paulo’s Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives) under the [MIT license](CATALOG-LICENSE.txt). This snapshot includes 21 additional repositories. For the 16 guides, GitHub star counts, most recent default branch commits and public release records were checked on December 22, 2026. Some projects distribute builds outside GitHub. Check current availability before installing. Project links point to their documentation. Star counts are historical. Model labels summarize documentation and project claims, without runtime testing. Provider examples are illustrative. Each project has its own license.
 
 SkyIndex is independent of OpenAI. The pixel icons are decorative, not official project logos. Instrument Sans uses the [SIL Open Font License](fonts/OFL.txt).
 
