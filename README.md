@@ -515,7 +515,7 @@ Includes experiments, clients, research and companion utilities. Inclusion does 
 | [theobarros22/skydiver-for-windows](https://github.com/theobarros22/skydiver-for-windows#readme) | 2 | Windows | **Unknown** | Unknown | Unknown |
 | [tony-sha/opendive](https://github.com/tony-sha/opendive#readme) | 2 | macOS | **Unknown** | Unknown | Unknown |
 | [twna/open-skydive-live](https://github.com/twna/open-skydive-live#readme) | 2 | Windows | **No** | Gemini Live | No |
-| [Wangnov/skydive-cli](https://github.com/Wangnov/skydive-cli#readme) | 2 | macOS | **No** | OpenAI Skydive | No |
+| [Wangnov/skydive-cli](https://github.com/Wangnov/skydive-cli#readme) | 2 | macOS, Windows | **No** | OpenAI Skydive | No |
 | [wjayesh/skywake](https://github.com/wjayesh/skywake#readme) | 2 | macOS | **N/A** | Wake word utility | N/A |
 | [Yangheyu123/ProSkydive](https://github.com/Yangheyu123/ProSkydive#readme) | 2 | Unknown | **Unknown** | Qwen | Unknown |
 | [Yanhu007/open-skydive](https://github.com/Yanhu007/open-skydive#readme) | 2 | Unknown | **Unknown** | GitHub Copilot | Unknown |
